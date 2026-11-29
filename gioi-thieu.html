@@ -15,7 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"MT LAND","slogan":"Mang lại giá trị thật",
- "telephone":"+84983440042","areaServed":"Nha Trang, Khánh Hòa","address":{"@type":"PostalAddress","addressLocality":"Nha Trang","addressRegion":"Khánh Hòa","addressCountry":"VN"}}
+ "telephone":"+84983440042","areaServed":"Nha Trang, Khánh Hòa","url":"https://mtlandnhatrang.github.io/",
+ "address":{"@type":"PostalAddress","streetAddress":"Đường số 3 – đường số 17, Khu đô thị Hà Quang 2","addressLocality":"Nha Trang","addressRegion":"Khánh Hòa","postalCode":"65000","addressCountry":"VN"},
+ "geo":{"@type":"GeoCoordinates","latitude":12.2463115,"longitude":109.1757334},"hasMap":"https://maps.app.goo.gl/N6cRHhx5xBwZs8J19"}
 </script>
 <style>
 :root{--navy:#0B3C5D;--navy-2:#082C45;--navy-3:#145A87;--gold:#E8A33D;--gold-2:#D18E25;--gold-soft:#FDF3E3;--mint:#E6F4F1;--ink:#1F2937;--muted:#6B7280;--line:#E5E7EB;--bg:#F7F9FB;--call:#16A34A;--zalo:#0068FF;--r:14px;--shadow:0 4px 18px rgba(11,60,93,.08)}
@@ -79,6 +81,7 @@ h2{font-size:22px;color:var(--navy);line-height:1.3;margin-bottom:6px}
 .c-item{display:flex;gap:12px;align-items:flex-start}
 .c-item .ci{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--navy);display:grid;place-items:center;flex:none}
 .c-item small{display:block;color:var(--muted);font-size:13px}.c-item b{font-size:16px}
+.c-list .map{width:100%;aspect-ratio:4/3;border:0;border-radius:12px;background:var(--mint)}
 .lead{background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#fff;border-radius:var(--r);padding:22px 18px}
 .lead h3{font-size:20px}.lead p{color:#cfe0ec;font-size:14px;margin:4px 0 14px}
 .lead form{display:grid;gap:10px;position:relative}
@@ -217,7 +220,9 @@ footer .wrap{display:grid;gap:8px;text-align:center}footer a{color:#fff}
       <div class="c-list">
         <a class="c-item" href="tel:0983440042"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Hotline</small><b>0983 440 042</b></span></a>
         <a class="c-item" href="https://zalo.me/0983440042" target="_blank" rel="noopener"><span class="ci"><svg class="ico"><use href="#i-chat"/></svg></span><span><small>Zalo</small><b>0983 440 042</b></span></a>
-        <div class="c-item"><span class="ci"><svg class="ico"><use href="#i-pin"/></svg></span><span><small>Khu vực hoạt động</small><b>Nha Trang và toàn tỉnh Khánh Hòa</b><small>Gọi hotline để được hướng dẫn đường đến văn phòng</small></span></div>
+        <a class="c-item" href="https://maps.app.goo.gl/N6cRHhx5xBwZs8J19" target="_blank" rel="noopener"><span class="ci"><svg class="ico"><use href="#i-pin"/></svg></span><span><small>Văn phòng</small><b>Đường số 3 – đường số 17, Khu đô thị Hà Quang 2, Nha Trang, Khánh Hòa</b><small style="color:var(--navy-3);font-weight:600">Mở Google Maps ›</small></span></a>
+        <iframe class="map" title="Bản đồ văn phòng MT LAND" src="https://www.google.com/maps?q=12.2463115,109.1757334&z=17&hl=vi&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="btn btn-gold btn-block" href="https://www.google.com/maps/dir/?api=1&destination=12.2463115,109.1757334" target="_blank" rel="noopener"><svg class="ico sm"><use href="#i-pin"/></svg>Chỉ đường đến văn phòng</a>
         <div class="c-item"><span class="ci"><svg class="ico"><use href="#i-clock"/></svg></span><span><small>Hỗ trợ</small><b>Tất cả các ngày trong tuần</b></span></div>
       </div>
       <div class="lead">
@@ -257,6 +262,7 @@ footer .wrap{display:grid;gap:8px;text-align:center}footer a{color:#fff}
   <div><b style="color:#fff">CÔNG TY BĐS MT LAND</b> · Mang lại giá trị thật</div>
   <div style="font-style:italic;color:#FFD592">MT LAND – Đồng hành cùng bạn!</div>
   <div>Hotline / Zalo: <a href="tel:0983440042">0983 440 042</a></div>
+  <div>Văn phòng: <a href="https://maps.app.goo.gl/N6cRHhx5xBwZs8J19" target="_blank" rel="noopener">Đường số 3 – đường số 17, KĐT Hà Quang 2, Nha Trang</a></div>
   <div><a href="index.html">Trang chủ</a> · <a href="danh-sach.html">Nhà đất bán</a> · <a href="ky-gui.html">Ký gửi</a> · <a href="#bao-mat">Bảo mật</a></div>
   <div>© 2026 MT LAND Nha Trang – Khánh Hòa</div>
 </div></footer>
