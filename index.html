@@ -158,6 +158,19 @@ section{padding:34px 0}
 .agent-main p{font-size:14px;color:var(--muted)}
 .agent-main .phone{font-size:20px;font-weight:800;color:var(--navy);margin:4px 0}
 .moments{display:grid;gap:14px}
+.mission{background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:24px 20px;position:relative;overflow:hidden}
+.mission::after{content:"";position:absolute;right:-50px;bottom:-50px;width:180px;height:180px;border-radius:50%;background:rgba(232,163,61,.14)}
+.m-tag{font-size:12.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+.mission p{font-size:17px;line-height:1.6;margin:8px 0 14px;position:relative;z-index:1}
+.mission p b{color:#FFD592}
+.m-values{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.m-values span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.svc{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--navy);transition:transform .2s}
+.svc:hover{transform:translateY(-2px)}
+.svc .ico{width:30px;height:30px;color:var(--gold-2)}
+.svc b{font-size:13.5px;line-height:1.3}
+@media (min-width:1024px){.services{grid-template-columns:repeat(6,1fr)}.mission{padding:36px 44px}.mission p{font-size:21px;max-width:900px}}
 .guide{display:grid;gap:10px}
 .guide details{background:var(--bg);border-radius:var(--r);padding:0 16px}
 .guide summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;color:var(--navy);display:flex;flex-direction:column;gap:2px}
@@ -342,6 +355,9 @@ body.lock{overflow:hidden}
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M12 20v-8M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 </svg>
 
@@ -513,6 +529,29 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
+<!-- ============ SỨ MỆNH & DỊCH VỤ ============ -->
+<section id="dich-vu">
+  <div class="wrap">
+    <div class="mission">
+      <div class="m-tag">Sứ mệnh MT LAND</div>
+      <p>“Kết nối, cung cấp thông tin <b>minh bạch</b>, tư vấn <b>đúng giá trị</b> bất động sản và <b>đồng hành lâu dài</b> cùng khách hàng trong quá trình sở hữu – khai thác – đầu tư.”</p>
+      <div class="m-values"><span>Minh bạch</span><span>Gắn kết</span><span>Niềm tin</span></div>
+    </div>
+    <div class="sec-head" style="margin-top:26px">
+      <div><h2>Dịch vụ của MT LAND</h2><p>MT LAND – Đồng hành cùng bạn!</p></div>
+      <a href="gioi-thieu.html#dich-vu" class="see-all">Chi tiết<svg class="ico sm"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="services">
+      <a href="danh-sach.html" class="svc"><svg class="ico"><use href="#i-home"/></svg><b>Mua bán BĐS</b></a>
+      <a href="ky-gui.html?muc-dich=cho-thue" class="svc"><svg class="ico"><use href="#i-key"/></svg><b>Cho thuê BĐS</b></a>
+      <a href="gioi-thieu.html#lien-he" class="svc"><svg class="ico"><use href="#i-sprout"/></svg><b>Đầu tư BĐS</b></a>
+      <a href="gioi-thieu.html#lien-he" class="svc"><svg class="ico"><use href="#i-form"/></svg><b>Tư vấn pháp lý</b></a>
+      <a href="gioi-thieu.html#lien-he" class="svc"><svg class="ico"><use href="#i-users"/></svg><b>Quản lý tài sản</b></a>
+      <a href="gioi-thieu.html#lien-he" class="svc"><svg class="ico"><use href="#i-hand"/></svg><b>Kết nối đối tác</b></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ĐỘI NGŨ ============ -->
 <section id="doi-ngu">
   <div class="wrap">
@@ -553,7 +592,7 @@ body.lock{overflow:hidden}
         <div class="err" id="err-name" role="alert">Vui lòng nhập họ tên (ít nhất 2 ký tự).</div>
         <input type="tel" name="phone" inputmode="tel" placeholder="Số điện thoại / Zalo" autocomplete="tel" aria-label="Số điện thoại" aria-describedby="err-phone">
         <div class="err" id="err-phone" role="alert">Số điện thoại chưa đúng. Ví dụ: 0905 123 456</div>
-        <select name="need" aria-label="Nhu cầu"><option>Tôi muốn mua đất nền</option><option>Tôi muốn mua nhà phố</option><option>Tôi muốn mua căn hộ</option><option>Tôi muốn mua đất vườn</option><option>Tôi muốn ký gửi BĐS</option><option>Tư vấn quy hoạch / pháp lý</option></select>
+        <select name="need" aria-label="Nhu cầu"><option>Tôi muốn mua đất nền</option><option>Tôi muốn mua nhà phố</option><option>Tôi muốn mua căn hộ</option><option>Tôi muốn mua đất vườn</option><option>Tôi muốn ký gửi bán</option><option>Tôi muốn cho thuê / thuê BĐS</option><option>Tư vấn đầu tư BĐS</option><option>Tư vấn quy hoạch / pháp lý</option><option>Quản lý tài sản</option></select>
         <button class="btn btn-gold btn-block">Gửi – Nhận tư vấn ngay</button>
         <div class="ok" id="ok" role="status">✓ Cảm ơn bạn! MT LAND sẽ gọi lại trong ít phút.</div>
         <div class="note"><svg class="ico sm"><use href="#i-lock"/></svg>Thông tin được bảo mật, không chia sẻ cho bên thứ ba.</div>
@@ -619,7 +658,7 @@ body.lock{overflow:hidden}
         <div class="ph map-ph"><span><svg class="ico"><use href="#i-map"/></svg>Bản đồ Google Maps</span></div>
       </div>
     </div>
-    <div class="copy">© 2026 Công ty BĐS MT LAND Nha Trang Khánh Hòa · Mang lại giá trị thật</div>
+    <div class="copy">© 2026 Công ty BĐS MT LAND Nha Trang Khánh Hòa · Mang lại giá trị thật · Kiến tạo giá trị</div>
   </div>
 </footer>
 

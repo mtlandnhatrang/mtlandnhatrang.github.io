@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ký gửi bất động sản Nha Trang – Khánh Hòa | MT LAND</title>
+<title>Ký gửi bán & cho thuê bất động sản Nha Trang – Khánh Hòa | MT LAND</title>
 <meta name="description" content="Ký gửi bán đất nền, nhà phố, căn hộ, đất vườn tại Nha Trang – Khánh Hòa cùng MT LAND. Đăng tin miễn phí, quảng bá đa kênh, hỗ trợ pháp lý đến khi sang tên.">
 <meta name="theme-color" content="#0B3C5D">
 <meta property="og:type" content="website">
@@ -58,6 +58,12 @@ label.f small{font-weight:400;color:var(--muted)}
 .f .bad{border-color:#EF4444;box-shadow:0 0 0 3px rgba(239,68,68,.15)}
 .err{display:none;color:#DC2626;font-size:13px;font-weight:500}.err.show{display:block}
 .okmsg{display:none;background:#ECFDF5;border:1px solid #6EE7B7;color:#065F46;padding:14px;border-radius:12px}
+.purpose{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.purpose label{position:relative}
+.purpose input{position:absolute;opacity:0;pointer-events:none}
+.purpose span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;color:var(--navy);cursor:pointer}
+.purpose input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+.purpose input:focus-visible+span{outline:2px solid var(--gold)}
 .privacy{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
 .privacy a{color:var(--navy-3);text-decoration:underline}
 .faq details{background:#fff;border-radius:12px;box-shadow:var(--shadow);margin-bottom:10px}
@@ -105,7 +111,7 @@ footer a{color:#fff}
 <section class="hero">
   <div class="wrap">
     <span class="badge"><svg class="ico sm"><use href="#i-shield"/></svg>Đăng tin miễn phí · Bảo mật thông tin chủ nhà</span>
-    <h1>Ký gửi bất động sản <em>Nha Trang – Khánh Hòa</em> – bán đúng giá, nhanh, an toàn</h1>
+    <h1>Ký gửi bán & cho thuê bất động sản <em>Nha Trang – Khánh Hòa</em> – đúng giá, nhanh, an toàn</h1>
     <p>Gửi thông tin nhà đất cho MT LAND. Chúng tôi chụp ảnh, kiểm tra pháp lý, quảng bá đa kênh và dẫn khách thật đến xem – anh/chị chỉ cần chờ chốt giá.</p>
     <div class="cta">
       <a href="#form-ky-gui" class="btn btn-gold"><svg class="ico"><use href="#i-form"/></svg>Gửi thông tin ký gửi</a>
@@ -160,6 +166,10 @@ footer a{color:#fff}
         </div>
         <div class="err" id="e-name" role="alert">Vui lòng nhập họ tên.</div>
         <div class="err" id="e-phone" role="alert">Số điện thoại chưa đúng. Ví dụ: 0905 123 456</div>
+        <div class="purpose" role="radiogroup" aria-label="Mục đích ký gửi">
+          <label><input type="radio" name="purpose" value="ban" checked><span>Ký gửi bán</span></label>
+          <label><input type="radio" name="purpose" value="cho-thue"><span>Ký gửi cho thuê</span></label>
+        </div>
         <div class="row2">
           <label class="f">Loại bất động sản
             <select name="kind"><option>Đất nền</option><option>Nhà phố / Nhà riêng</option><option>Căn hộ – Chung cư</option><option>Biệt thự – Liền kề</option><option>Đất vườn – Nông nghiệp</option><option>Khác</option></select></label>
@@ -169,7 +179,7 @@ footer a{color:#fff}
         <label class="f">Địa chỉ / tên đường <small>(không bắt buộc)</small><input type="text" name="addr" placeholder="VD: Đường số 3, Phước Long"></label>
         <div class="row2">
           <label class="f">Diện tích <small>(m²)</small><input type="text" name="size" inputmode="decimal" placeholder="VD: 100"></label>
-          <label class="f">Giá mong muốn <small>(tỷ)</small><input type="text" name="price" inputmode="decimal" placeholder="VD: 3,2"></label>
+          <label class="f"><span id="price-lbl">Giá mong muốn <small>(tỷ)</small></span><input type="text" name="price" inputmode="decimal" placeholder="VD: 3,2"></label>
         </div>
         <label class="f">Ghi chú <small>(pháp lý, hướng, mặt tiền…)</small><textarea name="note" placeholder="VD: Sổ hồng riêng, hướng Đông Nam, ngang 5m"></textarea></label>
         <button class="btn btn-gold btn-block">Gửi thông tin ký gửi</button>
@@ -201,6 +211,16 @@ const CONFIG = { phone:"0983440042", zalo:"0983440042",
 const $=s=>document.querySelector(s);
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
 const VN_PHONE=/^(0|\+?84)(3|5|7|8|9)\d{8}$/;
+/* Bán / Cho thuê: đổi nhãn giá; mở sẵn "cho thuê" khi link có ?muc-dich=cho-thue */
+function setPurpose(p){
+  const f=$("#kg-form"); f.querySelector(`input[name=purpose][value="${p}"]`).checked=true;
+  const rent=p==="cho-thue";
+  $("#price-lbl").innerHTML=rent?'Giá cho thuê <small>(triệu/tháng)</small>':'Giá mong muốn <small>(tỷ)</small>';
+  f.elements.namedItem("price").placeholder=rent?"VD: 12":"VD: 3,2";
+  f.querySelector("button").textContent=rent?"Gửi thông tin cho thuê":"Gửi thông tin ký gửi";
+}
+document.querySelectorAll("input[name=purpose]").forEach(r=>r.addEventListener("change",()=>setPurpose(r.value)));
+if(new URLSearchParams(location.search).get("muc-dich")==="cho-thue"){ setPurpose("cho-thue"); }
 $("#kg-form").addEventListener("submit",async e=>{
   e.preventDefault();
   const f=e.target, el=n=>f.elements.namedItem(n);
@@ -209,10 +229,11 @@ $("#kg-form").addEventListener("submit",async e=>{
   el("fullname").classList.toggle("bad",!okN); $("#e-name").classList.toggle("show",!okN);
   el("phone").classList.toggle("bad",!okP); $("#e-phone").classList.toggle("show",!okP);
   if(!okN) return el("fullname").focus(); if(!okP) return el("phone").focus();
+  const rent=f.querySelector("input[name=purpose]:checked").value==="cho-thue";
   const parts=[el("kind").value, el("addr").value.trim()?el("addr").value.trim()+", "+el("area").value:el("area").value,
-    el("size").value.trim()&&el("size").value.trim()+" m²", el("price").value.trim()&&"giá "+el("price").value.trim()+" tỷ", el("note").value.trim()].filter(Boolean);
+    el("size").value.trim()&&el("size").value.trim()+" m²", el("price").value.trim()&&"giá "+el("price").value.trim()+(rent?" triệu/tháng":" tỷ"), el("note").value.trim()].filter(Boolean);
   const btn=f.querySelector("button"); btn.disabled=true; btn.textContent="Đang gửi…";
-  const data={type:"ky-gui",name,phone,need:"Ký gửi: "+parts.join(" · "),website:el("website").value,page:location.href,time:new Date().toISOString()};
+  const data={type:"ky-gui",name,phone,need:(rent?"Ký gửi CHO THUÊ: ":"Ký gửi BÁN: ")+parts.join(" · "),website:el("website").value,page:location.href,time:new Date().toISOString()};
   try{
     if(CONFIG.leadEndpoint) await fetch(CONFIG.leadEndpoint,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});
     else console.warn("Chưa cấu hình CONFIG.leadEndpoint – thông tin chưa được gửi đi:",data);
