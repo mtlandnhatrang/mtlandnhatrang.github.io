@@ -1,0 +1,27 @@
+# CHỈ đẩy lên GitHub các file của trang web (danh sách cho phép).
+# Mọi file khác – ho-so.md, ảnh gốc, tài liệu hướng dẫn, mã Apps Script… – đều bị bỏ qua.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/danh-sach.html
+!/chi-tiet.html
+!/ky-gui.html
+!/gioi-thieu.html
+
+# Ảnh: chỉ ảnh đã nén & đã xử lý trong images/opt/
+!/images/
+/images/*
+!/images/opt/
+/images/opt/*
+!/images/opt/logo.webp
+!/images/opt/hero.webp
+!/images/opt/og-image.jpg
+!/images/opt/kv-phuoc-long.webp
+!/images/opt/kv-vinh-ngoc.webp
+!/images/opt/kv-cam-lam.webp
+!/images/opt/kv-cam-ranh.webp
+!/images/opt/kv-dien-khanh.webp
+!/images/opt/doi-ngu-v2.webp
+!/images/opt/thach-v2.webp
+!/images/opt/dong-hanh.webp

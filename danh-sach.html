@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhà đất bán Nha Trang – Khánh Hòa | MT LAND</title>
+<meta name="description" content="Danh sách đất nền, nhà phố, căn hộ, biệt thự, đất vườn đang bán tại Nha Trang – Khánh Hòa. Lọc theo khu vực, giá, diện tích, hướng, pháp lý.">
+<meta name="theme-color" content="#0B3C5D">
+<meta property="og:title" content="Nhà đất bán Nha Trang – Khánh Hòa | MT LAND">
+<meta property="og:image" content="https://thachhuynhdiem01.github.io/images/opt/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3C5D'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' fill='%23E8A33D' text-anchor='middle'%3EMT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B3C5D; --navy-2:#082C45; --navy-3:#145A87;
+  --gold:#E8A33D; --gold-2:#D18E25; --gold-soft:#FDF3E3;
+  --mint:#E6F4F1; --ink:#1F2937; --muted:#6B7280; --line:#E5E7EB;
+  --bg:#F7F9FB; --call:#16A34A; --zalo:#0068FF; --red:#C2410C;
+  --r:14px; --shadow:0 4px 18px rgba(11,60,93,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55;padding-bottom:80px}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+[id]{scroll-margin-top:130px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.sm{width:17px;height:17px}
+.ph{position:relative;background:linear-gradient(135deg,#cfe3ee,#e9f1f5 55%,#f4ead9);display:flex;align-items:center;justify-content:center;color:#6b8aa0;font-size:13px;font-weight:500;overflow:hidden}
+.ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(255,255,255,.25) 14px 28px)}
+.ph span{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:0 8px}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.h-left{display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:18px}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:800}
+.logo-img{height:40px;width:auto;object-fit:contain}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--navy);cursor:pointer}
+.icon-btn.call{background:var(--call);color:#fff;border-color:var(--call)}
+.h-call{display:none;align-items:center;gap:8px;background:var(--gold);color:var(--navy-2);font-weight:700;padding:10px 16px;border-radius:999px;font-size:15px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer;font-size:15.5px}
+.btn-gold{background:var(--gold);color:var(--navy-2)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-call{background:var(--call);color:#fff}
+.btn-zalo{background:var(--zalo);color:#fff}
+.btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn-block{width:100%}
+
+/* Title */
+.crumb{font-size:13px;color:var(--muted);padding:12px 0 2px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.crumb a{color:var(--navy-3)}
+h1{font-size:21px;color:var(--navy);line-height:1.3}
+.count{color:var(--muted);font-size:14px;margin-top:2px}
+
+/* Toolbar (mobile) */
+.toolbar{position:sticky;top:62px;z-index:40;background:var(--bg);padding:10px 0 8px}
+.tb-row{display:flex;gap:8px}
+.tb-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--navy);cursor:pointer;position:relative}
+.tb-btn .badge{background:var(--gold);color:var(--navy-2);font-size:12px;font-weight:800;min-width:22px;height:22px;border-radius:999px;display:inline-grid;place-items:center;padding:0 6px}
+.tb-btn .badge[hidden]{display:none}
+.sort{flex:1;position:relative}
+.sort select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 34px 0 12px;font-weight:600;color:var(--navy);appearance:none;cursor:pointer}
+.sort::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid var(--navy-3);border-bottom:2px solid var(--navy-3);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.active-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.active-chips::-webkit-scrollbar{display:none}
+.achip{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border:0;border-radius:999px;min-height:36px;padding:0 12px;font-size:13.5px;cursor:pointer}
+.achip.clear{background:#fff;color:#DC2626;border:1px solid #FCA5A5}
+
+/* Filter panel = bottom sheet (mobile) / sidebar (desktop) */
+.layout{display:block}
+.filters{position:fixed;inset:0;z-index:80;visibility:hidden}
+.filters.open{visibility:visible}
+.filters .scrim{position:absolute;inset:0;background:rgba(8,44,69,.5);opacity:0;transition:.25s}
+.filters.open .scrim{opacity:1}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;background:#fff;border-radius:20px 20px 0 0;transform:translateY(100%);transition:.3s;display:flex;flex-direction:column}
+.filters.open .sheet{transform:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet-head h2{font-size:18px;color:var(--navy)}
+.sheet-body{overflow-y:auto;padding:6px 16px 16px;flex:1}
+.sheet-foot{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.fg{padding:14px 0;border-bottom:1px solid var(--line)}
+.fg:last-child{border-bottom:0}
+.fg h3{font-size:15px;margin-bottom:10px;color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;cursor:pointer;background:#fff}
+.opt input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt input:focus-visible+span{outline:2px solid var(--gold)}
+.sel{position:relative}
+.sel select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 34px 0 12px;background:#fff;appearance:none;cursor:pointer}
+.sel::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid var(--navy-3);border-bottom:2px solid var(--navy-3);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.range input{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;width:100%}
+.search-in{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:46px}
+.search-in input{border:0;outline:0;width:100%;min-height:44px}
+.search-in .ico{color:var(--navy-3)}
+
+/* Results */
+.results{display:grid;gap:14px;margin-top:6px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3}
+.card .labels{position:absolute;left:10px;top:10px;display:flex;gap:6px;z-index:2}
+.lb{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px}
+.lb.hot{background:#DC2626;color:#fff}.lb.new{background:var(--gold);color:var(--navy-2)}.lb.legal{background:#fff;color:var(--call)}
+.card .cnt{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;display:flex;align-items:center;gap:4px}
+.card .fav{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--navy);border:0;cursor:pointer}
+.card .fav.on{color:#DC2626}.card .fav.on .ico{fill:#DC2626}
+.card .cover{position:absolute;inset:0;z-index:1}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:15.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price{color:var(--red);font-weight:800;font-size:19px}
+.area{font-weight:600;font-size:15px}
+.ppm{color:var(--muted);font-size:13px}
+.meta{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:13.5px}
+.meta div{display:flex;align-items:center;gap:6px}
+.updated{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;display:flex;justify-content:space-between}
+.card-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:4px}
+.card-cta .btn{min-height:44px;font-size:14.5px;padding:0 10px}
+
+.promo{background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#fff;border-radius:var(--r);padding:20px 18px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.promo b{font-size:17px}
+.promo p{color:#cfe0ec;font-size:14px}
+
+.more-wrap{text-align:center;margin:18px 0 6px}
+.more-wrap small{display:block;color:var(--muted);font-size:13px;margin-bottom:10px}
+
+.empty{background:#fff;border-radius:var(--r);padding:26px 18px;text-align:center;box-shadow:var(--shadow)}
+.empty b{font-size:17px;color:var(--navy)}
+.empty p{color:var(--muted);margin:6px 0 16px;font-size:14.5px}
+.empty .two{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* Lead form */
+.lead{background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:24px 18px;margin:28px 0 10px}
+.lead h2{font-size:21px;line-height:1.3}
+.lead p{color:#cfe0ec;font-size:14.5px;margin:6px 0 14px}
+.lead form{display:grid;gap:10px}
+.lead input,.lead select{width:100%;min-height:50px;border-radius:12px;border:0;padding:0 14px;color:var(--ink);background:#fff;outline:0}
+.lead input.bad{outline:2px solid #F87171}
+.lead .need{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;font-size:13.5px;color:#FFD592}
+.err{display:none;color:#FECACA;font-size:13px;margin-top:-4px}.err.show{display:block}
+.okmsg{display:none;background:rgba(22,163,74,.2);border:1px solid rgba(22,163,74,.6);padding:12px;border-radius:12px;font-size:14.5px}
+
+footer{background:var(--navy-2);color:#9fb8ca;text-align:center;font-size:13px;padding:22px 16px;margin-top:24px}
+
+.action-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.action-bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;font-weight:700;font-size:13.5px}
+.action-bar .a-call{background:var(--call);color:#fff;flex-direction:row;gap:8px;font-size:15px}
+.action-bar .a-zalo{background:#EAF2FF;color:var(--zalo)}
+.action-bar .a-form{background:var(--gold-soft);color:var(--gold-2)}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:110;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:1023px){#btn-reset-desk{display:none!important}}
+@media (min-width:640px){
+  .results{grid-template-columns:repeat(2,1fr)}
+  .lead{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:32px}
+}
+@media (min-width:1024px){
+  body{padding-bottom:0}
+  .h-call{display:inline-flex}.icon-btn.call{display:none}
+  .action-bar{display:none}
+  .toast{bottom:30px}
+  h1{font-size:28px}
+  .layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+  .filters{position:sticky;top:78px;inset:auto;visibility:visible;z-index:1}
+  .filters .scrim,.sheet-foot,#btn-close{display:none}
+  .sheet{position:static;transform:none;border-radius:var(--r);box-shadow:var(--shadow);max-height:calc(100vh - 100px)}
+  #btn-filter{display:none}
+  .toolbar{position:static;padding:0 0 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+  .toolbar .tb-row{flex:0 0 240px}
+  .results{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 21l1.9-4.6A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap">
+    <div class="h-left">
+      <a href="index.html" class="icon-btn" aria-label="Về trang chủ"><svg class="ico"><use href="#i-back"/></svg></a>
+      <a href="index.html" class="logo"><img src="images/opt/logo.webp" alt="Logo MT LAND" class="logo-img" width="48" height="40">MT LAND</a>
+    </div>
+    <div>
+      <a href="tel:" data-call class="h-call"><svg class="ico sm"><use href="#i-phone"/></svg><span data-phone-text></span></a>
+      <a href="tel:" data-call class="icon-btn call" aria-label="Gọi hotline"><svg class="ico"><use href="#i-phone"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><svg class="ico sm"><use href="#i-arrow"/></svg><span id="crumb-last">Nhà đất bán</span></nav>
+
+  <div class="layout">
+    <!-- ===== BỘ LỌC ===== -->
+    <div class="filters" id="filters" aria-hidden="true">
+      <div class="scrim" onclick="toggleFilters(false)"></div>
+      <form class="sheet" id="f" role="dialog" aria-label="Bộ lọc" onsubmit="event.preventDefault();toggleFilters(false)">
+        <div class="sheet-head">
+          <h2>Bộ lọc</h2>
+          <button type="button" class="icon-btn" id="btn-close" aria-label="Đóng bộ lọc" onclick="toggleFilters(false)"><svg class="ico"><use href="#i-x"/></svg></button>
+          <button type="button" class="achip clear" style="display:none" id="btn-reset-desk" onclick="resetFilters()">Xóa lọc</button>
+        </div>
+        <div class="sheet-body">
+          <div class="fg"><h3>Từ khóa</h3>
+            <label class="search-in"><svg class="ico"><use href="#i-search"/></svg><input type="search" name="q" placeholder="VD: gần biển, Phước Long…" aria-label="Từ khóa"></label></div>
+          <div class="fg"><h3>Loại hình</h3><div class="opts" id="o-type"></div></div>
+          <div class="fg"><h3>Khu vực</h3>
+            <div class="sel"><select name="area" aria-label="Huyện / Thành phố"></select></div>
+            <div class="sel" style="margin-top:8px"><select name="ward" aria-label="Phường / Xã"></select></div></div>
+          <div class="fg"><h3>Mức giá</h3><div class="opts" id="o-price"></div>
+            <div class="range"><input type="number" name="pmin" min="0" step="0.1" placeholder="Từ (tỷ)" aria-label="Giá từ (tỷ)"><input type="number" name="pmax" min="0" step="0.1" placeholder="Đến (tỷ)" aria-label="Giá đến (tỷ)"></div></div>
+          <div class="fg"><h3>Diện tích</h3><div class="opts" id="o-size"></div></div>
+          <div class="fg"><h3>Hướng</h3><div class="opts" id="o-dir"></div></div>
+          <div class="fg"><h3>Pháp lý</h3><div class="opts" id="o-legal"></div></div>
+          <div class="fg"><h3>Phòng ngủ</h3><div class="opts" id="o-bed"></div></div>
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-line" onclick="resetFilters()">Xóa lọc</button>
+          <button class="btn btn-gold" id="btn-apply">Xem kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ===== KẾT QUẢ ===== -->
+    <section aria-live="polite">
+      <div class="toolbar">
+        <div>
+          <h1 id="title">Nhà đất bán Nha Trang – Khánh Hòa</h1>
+          <div class="count" id="count"></div>
+        </div>
+        <div class="tb-row">
+          <button class="tb-btn" id="btn-filter" type="button" onclick="toggleFilters(true)"><svg class="ico sm"><use href="#i-filter"/></svg>Lọc <span class="badge" id="badge" hidden>0</span></button>
+          <label class="sort"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Sắp xếp</span>
+            <select id="sort" aria-label="Sắp xếp">
+              <option value="new">Mới nhất</option>
+              <option value="price-asc">Giá thấp → cao</option>
+              <option value="price-desc">Giá cao → thấp</option>
+              <option value="size-desc">Diện tích lớn nhất</option>
+              <option value="ppm-asc">Giá/m² thấp nhất</option>
+            </select></label>
+        </div>
+      </div>
+      <div class="active-chips" id="chips"></div>
+      <div class="results" id="results"></div>
+      <div class="more-wrap" id="more"></div>
+    </section>
+  </div>
+
+  <!-- ===== NHỜ TÌM GIÚP ===== -->
+  <section class="lead" id="tim-giup">
+    <div>
+      <h2>Chưa thấy sản phẩm ưng ý?</h2>
+      <p>Để lại số điện thoại, MT LAND tìm giúp và gửi danh sách phù hợp qua Zalo – kể cả hàng chưa đăng lên web.</p>
+    </div>
+    <form id="lead-form" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="need" id="need-text">Nhu cầu: Nhà đất tại Khánh Hòa</div>
+      <input type="text" name="fullname" placeholder="Họ và tên" autocomplete="name" aria-label="Họ và tên">
+      <div class="err" id="e-name" role="alert">Vui lòng nhập họ tên.</div>
+      <input type="tel" name="phone" inputmode="tel" placeholder="Số điện thoại / Zalo" autocomplete="tel" aria-label="Số điện thoại">
+      <div class="err" id="e-phone" role="alert">Số điện thoại chưa đúng. Ví dụ: 0905 123 456</div>
+      <button class="btn btn-gold btn-block">Nhờ MT LAND tìm giúp</button>
+      <div class="okmsg" id="lead-ok" role="status">✓ Đã nhận! MT LAND sẽ gửi danh sách phù hợp qua Zalo trong hôm nay.</div>
+    </form>
+  </section>
+</main>
+
+<footer>© 2026 Công ty BĐS MT LAND Nha Trang Khánh Hòa · Hotline <span data-phone-text></span></footer>
+
+<nav class="action-bar" aria-label="Liên hệ nhanh">
+  <a href="tel:" data-call class="a-call"><svg class="ico"><use href="#i-phone"/></svg>Gọi ngay</a>
+  <a href="#" data-zalo class="a-zalo"><svg class="ico"><use href="#i-chat"/></svg>Zalo</a>
+  <a href="#tim-giup" class="a-form"><svg class="ico"><use href="#i-form"/></svg>Tìm giúp</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ====== CẤU HÌNH LIÊN HỆ – giống trang chủ ====== */
+const CONFIG = { phone:"0983440042", phoneText:"0983 440 042", zalo:"0983440042",
+  leadEndpoint:"" /* dán link Web App Google Apps Script (…/exec) – xem HUONG-DAN-NOI-SHEET.md */ };
+
+/* ====== DỮ LIỆU MẪU (giống chi-tiet.html; web thật lấy từ trang quản trị) ======
+   Thứ tự trong mảng = mới nhất trước. v = giá (tỷ), s = diện tích (m²) */
+const LISTINGS = [
+  {code:"MT023",t:"Đất vườn làm nhà vườn nghỉ dưỡng – Cam Lâm",type:"Đất vườn – Nông nghiệp",area:"Huyện Cam Lâm",ward:"Suối Tân",v:2.9,s:2000,p:"— tỷ",a:"2.000 m²",ppm:"Thổ cư 200 m²",huong:"Đông",legal:"Sổ riêng",pn:0,lb:["new","Quy hoạch đã kiểm tra"],img:10},
+  {code:"MT013",t:"Nhà kiệt ô tô gần chợ – Phước Hải, Nha Trang",type:"Nhà phố / Nhà riêng",area:"TP. Nha Trang",ward:"Phước Hải",v:3.6,s:62,p:"— tỷ",a:"62 m²",ppm:"3PN · 2WC",huong:"Tây Nam",legal:"Sổ hồng",pn:3,lb:["new","Sổ hồng"],img:11},
+  {code:"MT012",t:"Đất ven biển Bãi Dài – Cam Lâm, gần sân bay",type:"Đất nền",area:"Huyện Cam Lâm",ward:"Cam Hải Đông",v:4.5,s:150,p:"— tỷ",a:"150 m²",ppm:"— tr/m²",huong:"Đông",legal:"Sổ riêng",pn:0,lb:["new","Sổ riêng"],img:9},
+  {code:"MT021",t:"Đất vườn có thổ cư, view sông – Diên Khánh",type:"Đất vườn – Nông nghiệp",area:"Thị xã Diên Khánh",ward:"Diên Lâm",v:1.5,s:1200,p:"— tỷ",a:"1.200 m²",ppm:"Thổ cư 100 m²",huong:"Đông Nam",legal:"Sổ riêng",pn:0,lb:["new","CLN + ONT"],img:9},
+  {code:"MT011",t:"Đất nền khu dân cư hiện hữu – Vĩnh Thạnh, Nha Trang",type:"Đất nền",area:"TP. Nha Trang",ward:"Vĩnh Thạnh",v:1.9,s:90,p:"— tỷ",a:"90 m²",ppm:"— tr/m²",huong:"Nam",legal:"Sổ hồng",pn:0,lb:["new","Sổ hồng"],img:8},
+  {code:"MT004",t:"Biệt thự sân vườn khu đô thị – Vĩnh Ngọc",type:"Biệt thự – Liền kề",area:"TP. Nha Trang",ward:"Vĩnh Ngọc",v:14,s:250,p:"— tỷ",a:"250 m²",ppm:"5PN · Hồ bơi",huong:"Đông",legal:"Sổ hồng",pn:5,lb:["hot","Sổ hồng"],img:20},
+  {code:"MT003",t:"Nhà phố 3 tầng đường ô tô – Vĩnh Hải, Nha Trang",type:"Nhà phố / Nhà riêng",area:"TP. Nha Trang",ward:"Vĩnh Hải",v:6.5,s:80,p:"— tỷ",a:"80 m²",ppm:"4PN · 3WC",huong:"Tây Bắc",legal:"Sổ riêng",pn:4,lb:["hot","Sổ riêng"],img:10},
+  {code:"MT002",t:"Căn hộ view biển trực diện – Trần Phú, Nha Trang",type:"Căn hộ – Chung cư",area:"TP. Nha Trang",ward:"Lộc Thọ",v:2.8,s:68,p:"— tỷ",a:"68 m²",ppm:"2PN · 2WC",huong:"Đông",legal:"Sổ hồng",pn:2,lb:["hot","Sổ hồng"],img:15},
+  {code:"MT022",t:"Đất trang trại cây ăn trái – Khánh Vĩnh",type:"Đất vườn – Nông nghiệp",area:"Huyện Khánh Vĩnh",ward:"Khánh Đông",v:2.2,s:5000,p:"— tỷ",a:"5.000 m²",ppm:"Đất CLN",huong:"Nam",legal:"Sổ riêng",pn:0,lb:["hot","Sổ riêng"],img:14},
+  {code:"MT001",t:"Đất nền 2 mặt tiền gần biển – Phước Long, Nha Trang",type:"Đất nền",area:"TP. Nha Trang",ward:"Phước Long",v:3.2,s:100,p:"— tỷ",a:"100 m²",ppm:"— tr/m²",huong:"Đông Nam",legal:"Sổ hồng",pn:0,lb:["hot","Sổ hồng"],img:12},
+];
+LISTINGS.forEach((x,i)=>x.order=i);
+
+/* ====== DANH SÁCH LỰA CHỌN ====== */
+const TYPES=["Đất nền","Nhà phố / Nhà riêng","Căn hộ – Chung cư","Biệt thự – Liền kề","Condotel – Nghỉ dưỡng","Đất vườn – Nông nghiệp"];
+const AREAS=["TP. Nha Trang","TP. Cam Ranh","Huyện Cam Lâm","Thị xã Diên Khánh","Thị xã Ninh Hòa","Huyện Vạn Ninh","Huyện Khánh Vĩnh"];
+const PRICES=[["0-1","Dưới 1 tỷ"],["1-2","1 – 2 tỷ"],["2-3","2 – 3 tỷ"],["3-5","3 – 5 tỷ"],["5-10","5 – 10 tỷ"],["10-20","10 – 20 tỷ"],["20-","Trên 20 tỷ"]];
+const SIZES=[["0-60","Dưới 60 m²"],["60-100","60 – 100 m²"],["100-200","100 – 200 m²"],["200-500","200 – 500 m²"],["500-","Trên 500 m²"]];
+const DIRS=["Đông","Tây","Nam","Bắc","Đông Nam","Đông Bắc","Tây Nam","Tây Bắc"];
+const LEGALS=["Sổ hồng","Sổ riêng"];
+const BEDS=[["1","1+"],["2","2+"],["3","3+"],["4","4+"]];
+const PAGE=6;
+
+/* ====== TIỆN ÍCH ====== */
+const $=s=>document.querySelector(s);
+const ico=(id,c="sm")=>`<svg class="ico ${c}"><use href="#i-${id}"/></svg>`;
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
+function applyContacts(root=document){
+  root.querySelectorAll("[data-call]").forEach(a=>a.href="tel:"+CONFIG.phone);
+  root.querySelectorAll("[data-zalo]").forEach(a=>{a.href="https://zalo.me/"+CONFIG.zalo;a.target="_blank";a.rel="noopener"});
+  root.querySelectorAll("[data-phone-text]").forEach(s=>s.textContent=CONFIG.phoneText);
+}
+const opt=(name,value,label,type="checkbox")=>`<label class="opt"><input type="${type}" name="${name}" value="${value}"><span>${label}</span></label>`;
+
+/* ====== DỰNG BỘ LỌC ====== */
+const F=$("#f");
+$("#o-type").innerHTML=TYPES.map(t=>opt("type",t,t.split(" – ")[0].split(" / ")[0])).join("");
+$("#o-price").innerHTML=PRICES.map(([v,l])=>opt("price",v,l,"radio")).join("");
+$("#o-size").innerHTML=SIZES.map(([v,l])=>opt("size",v,l,"radio")).join("");
+$("#o-dir").innerHTML=DIRS.map(d=>opt("dir",d,d)).join("");
+$("#o-legal").innerHTML=LEGALS.map(d=>opt("legal",d,d)).join("");
+$("#o-bed").innerHTML=BEDS.map(([v,l])=>opt("bed",v,l,"radio")).join("");
+F.area.innerHTML=`<option value="">Tất cả huyện / thành phố</option>`+AREAS.map(a=>`<option>${a}</option>`).join("");
+function fillWards(){
+  const ws=[...new Set(LISTINGS.filter(x=>!F.area.value||x.area===F.area.value).map(x=>x.ward))].sort();
+  const keep=F.ward.value;
+  F.ward.innerHTML=`<option value="">Tất cả phường / xã</option>`+ws.map(w=>`<option>${w}</option>`).join("");
+  F.ward.value=ws.includes(keep)?keep:"";
+}
+fillWards();
+
+/* Bấm lại radio đang chọn để bỏ chọn */
+F.addEventListener("click",e=>{
+  const r=e.target.closest('input[type=radio]'); if(!r) return;
+  if(r.dataset.was==="1"){r.checked=false;r.dataset.was="";update()}
+  else{F.querySelectorAll(`input[name=${r.name}]`).forEach(x=>x.dataset.was="");r.dataset.was="1"}
+});
+
+/* ====== ĐỌC / GHI TRẠNG THÁI LỌC ====== */
+const all=n=>[...F.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
+const one=n=>(F.querySelector(`input[name=${n}]:checked`)||{}).value||"";
+function state(){
+  return {q:F.q.value.trim(),type:all("type"),area:F.area.value,ward:F.ward.value,price:one("price"),
+    pmin:F.pmin.value,pmax:F.pmax.value,size:one("size"),dir:all("dir"),legal:all("legal"),bed:one("bed"),sort:$("#sort").value};
+}
+function setState(s){
+  F.reset();
+  F.q.value=s.q||""; F.area.value=s.area||""; fillWards(); F.ward.value=s.ward||"";
+  F.pmin.value=s.pmin||""; F.pmax.value=s.pmax||"";
+  const check=(n,vals)=>(vals||[]).forEach(v=>{const i=F.querySelector(`input[name=${n}][value="${v}"]`);if(i){i.checked=true;i.dataset.was="1"}});
+  check("type",s.type);check("dir",s.dir);check("legal",s.legal);check("price",[s.price]);check("size",[s.size]);check("bed",[s.bed]);
+  if(s.sort) $("#sort").value=s.sort;
+}
+/* Đọc từ đường dẫn: danh-sach.html?loai=Đất nền&kv=TP. Nha Trang&gia=1-2&q=biển */
+function fromURL(){
+  const u=new URLSearchParams(location.search);
+  return {q:u.get("q")||"",type:u.getAll("loai"),area:u.get("kv")||"",ward:u.get("px")||"",price:u.get("gia")||"",
+    pmin:u.get("tu")||"",pmax:u.get("den")||"",size:u.get("dt")||"",dir:u.getAll("huong"),legal:u.getAll("pl"),bed:u.get("pn")||"",sort:u.get("sx")||""};
+}
+function toURL(s){
+  const u=new URLSearchParams();
+  if(s.q)u.set("q",s.q); s.type.forEach(t=>u.append("loai",t)); if(s.area)u.set("kv",s.area); if(s.ward)u.set("px",s.ward);
+  if(s.price)u.set("gia",s.price); if(s.pmin)u.set("tu",s.pmin); if(s.pmax)u.set("den",s.pmax); if(s.size)u.set("dt",s.size);
+  s.dir.forEach(d=>u.append("huong",d)); s.legal.forEach(d=>u.append("pl",d)); if(s.bed)u.set("pn",s.bed); if(s.sort&&s.sort!=="new")u.set("sx",s.sort);
+  try{history.replaceState(null,"",u.toString()?"?"+u:location.pathname)}catch(e){}
+}
+
+/* ====== LỌC & SẮP XẾP ====== */
+const inRange=(n,r)=>{if(!r)return true;const[lo,hi]=r.split("-");return n>=(+lo||0)&&(hi===""||hi===undefined?true:n<+hi)};
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
+function filter(s){
+  let r=LISTINGS.filter(x=>
+    (!s.q||norm(`${x.t} ${x.ward} ${x.area} ${x.type} ${x.code}`).includes(norm(s.q)))&&
+    (!s.type.length||s.type.includes(x.type))&&
+    (!s.area||x.area===s.area)&&(!s.ward||x.ward===s.ward)&&
+    inRange(x.v,s.price)&&(!s.pmin||x.v>=+s.pmin)&&(!s.pmax||x.v<=+s.pmax)&&
+    inRange(x.s,s.size)&&
+    (!s.dir.length||s.dir.includes(x.huong))&&
+    (!s.legal.length||s.legal.includes(x.legal))&&
+    (!s.bed||x.pn>=+s.bed));
+  const by={ "new":(a,b)=>a.order-b.order, "price-asc":(a,b)=>a.v-b.v, "price-desc":(a,b)=>b.v-a.v,
+    "size-desc":(a,b)=>b.s-a.s, "ppm-asc":(a,b)=>a.v/a.s-b.v/b.s };
+  return r.sort(by[s.sort]||by.new);
+}
+
+/* ====== HIỂN THỊ ====== */
+function card(x){
+  const tl=x.lb[0]==="hot"?'<span class="lb hot">HOT</span>':'<span class="lb new">MỚI</span>';
+  return `<article class="card">
+    <div class="ph"><a class="cover" href="chi-tiet.html?ma=${x.code}" aria-label="Xem chi tiết ${x.code}"></a>
+      <div class="labels">${tl}<span class="lb legal">${ico("shield")}${x.lb[1]}</span></div>
+      <button class="fav" type="button" aria-label="Lưu tin" aria-pressed="false">${ico("heart")}</button>
+      <span>${ico("image","")}Ảnh thực tế – thêm sau</span>
+      <div class="cnt">${ico("camera")}${x.img}</div></div>
+    <div class="card-body">
+      <h3><a href="chi-tiet.html?ma=${x.code}">${x.t}</a></h3>
+      <div class="price-row"><span class="price">${x.p}</span><span class="area">${x.a}</span><span class="ppm">${x.ppm}</span></div>
+      <div class="meta"><div>${ico("pin")}${x.ward}, ${x.area}</div><div>${ico("compass")}${x.huong}</div></div>
+      <div class="updated"><span>Mã: ${x.code}</span><span>Cập nhật: hôm nay</span></div>
+      <div class="card-cta"><a href="tel:" data-call class="btn btn-call">${ico("phone")}Gọi</a><a href="#" data-zalo class="btn btn-zalo">${ico("chat")}Zalo</a></div>
+    </div></article>`;
+}
+const promo=`<div class="promo"><b>${ico("bell","")} Nhận tin mới qua Zalo</b><p>Có sản phẩm hợp tiêu chí bạn đang lọc, MT LAND báo ngay – không cần vào web mỗi ngày.</p><a href="#tim-giup" class="btn btn-gold">Đăng ký nhận tin</a></div>`;
+
+function chipsOf(s){
+  const c=[];
+  if(s.q)c.push(["q","",`"${s.q}"`]);
+  s.type.forEach(t=>c.push(["type",t,t]));
+  if(s.area)c.push(["area","",s.area]); if(s.ward)c.push(["ward","",s.ward]);
+  if(s.price)c.push(["price","",PRICES.find(p=>p[0]===s.price)?.[1]||s.price]);
+  if(s.pmin||s.pmax)c.push(["pm","",`${s.pmin||0} – ${s.pmax||"…"} tỷ`]);
+  if(s.size)c.push(["size","",SIZES.find(p=>p[0]===s.size)?.[1]||s.size]);
+  s.dir.forEach(d=>c.push(["dir",d,"Hướng "+d])); s.legal.forEach(d=>c.push(["legal",d,d]));
+  if(s.bed)c.push(["bed","",s.bed+"+ phòng ngủ"]);
+  return c;
+}
+let shown=PAGE;
+function update(resetPage=true){
+  if(resetPage) shown=PAGE;
+  const s=state(), res=filter(s), chips=chipsOf(s);
+  toURL(s);
+
+  /* Tiêu đề động – tốt cho SEO và cho khách biết mình đang xem gì */
+  const what=s.type.length===1?s.type[0]:"Nhà đất bán", where=s.ward?`${s.ward}, ${s.area}`:(s.area||"Nha Trang – Khánh Hòa");
+  $("#title").textContent=`${what} ${s.ward||s.area?"tại "+where:where}`;
+  $("#crumb-last").textContent=what;
+  document.title=`${what} ${where} | MT LAND`;
+  $("#count").textContent=`${res.length} bất động sản`;
+  $("#btn-apply").textContent=res.length?`Xem ${res.length} kết quả`:"Không có kết quả";
+  $("#badge").hidden=!chips.length; $("#badge").textContent=chips.length;
+  $("#btn-reset-desk").style.display=chips.length?"":"none";
+  $("#need-text").textContent="Nhu cầu: "+(chips.length?chips.map(c=>c[2]).join(" · "):"Nhà đất tại Khánh Hòa");
+
+  $("#chips").innerHTML=chips.map(([k,v,l])=>`<button class="achip" data-k="${k}" data-v="${v}" aria-label="Bỏ lọc ${l}">${l} ${ico("x")}</button>`).join("")
+    +(chips.length>1?`<button class="achip clear" onclick="resetFilters()">Xóa tất cả</button>`:"");
+
+  if(!res.length){
+    $("#results").innerHTML=`<div class="empty" style="grid-column:1/-1"><b>Chưa có sản phẩm phù hợp</b>
+      <p>Thử bỏ bớt điều kiện lọc, hoặc để MT LAND tìm giúp – nhiều sản phẩm chưa đăng lên web.</p>
+      <div class="two"><button class="btn btn-line" onclick="resetFilters()">Xóa bộ lọc</button><a href="#tim-giup" class="btn btn-gold">Nhờ MT LAND tìm giúp</a></div></div>`;
+    $("#more").innerHTML="";
+  } else {
+    const page=res.slice(0,shown).map(card);
+    if(page.length>=4) page.splice(4,0,promo);
+    $("#results").innerHTML=page.join("");
+    $("#more").innerHTML=res.length>shown
+      ?`<small>Đang xem ${shown}/${res.length}</small><button class="btn btn-line" onclick="shown+=${PAGE};update(false)">Xem thêm ${Math.min(PAGE,res.length-shown)} bất động sản</button>`
+      :`<small>Đã xem hết ${res.length} bất động sản</small>`;
+  }
+  applyContacts($("#results"));
+}
+
+/* ====== SỰ KIỆN ====== */
+F.addEventListener("input",e=>{ if(e.target.name==="area") fillWards(); update(); });
+F.addEventListener("change",e=>{ if(e.target.tagName==="SELECT") update(); });
+$("#sort").addEventListener("change",()=>update());
+$("#chips").addEventListener("click",e=>{
+  const b=e.target.closest(".achip[data-k]"); if(!b) return;
+  const {k,v}=b.dataset;
+  if(k==="q")F.q.value=""; else if(k==="area"){F.area.value="";F.ward.value="";fillWards()} else if(k==="ward")F.ward.value="";
+  else if(k==="pm"){F.pmin.value="";F.pmax.value=""}
+  else F.querySelectorAll(`input[name=${k}]`).forEach(i=>{if(!v||i.value===v){i.checked=false;i.dataset.was=""}});
+  update();
+});
+function resetFilters(){ const so=$("#sort").value; setState({sort:so}); update(); }
+function toggleFilters(open){
+  const f=$("#filters"); f.classList.toggle("open",open); f.setAttribute("aria-hidden",String(!open));
+  document.body.classList.toggle("lock",open);
+  if(open) $("#btn-close").focus(); else if(innerWidth<1024) scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#filters").classList.contains("open"))toggleFilters(false)});
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".fav"); if(!b) return;
+  b.classList.toggle("on"); const on=b.classList.contains("on"); b.setAttribute("aria-pressed",on); toast(on?"Đã lưu tin":"Đã bỏ lưu tin");
+});
+/* Trên máy tính bộ lọc luôn hiện, không cần aria-hidden */
+const mq=matchMedia("(min-width:1024px)");
+const syncMQ=()=>{ if(mq.matches){$("#filters").setAttribute("aria-hidden","false");document.body.classList.remove("lock")} };
+mq.addEventListener?.("change",syncMQ); syncMQ();
+
+/* ====== FORM NHỜ TÌM GIÚP ====== */
+const VN_PHONE=/^(0|\+?84)(3|5|7|8|9)\d{8}$/;
+$("#lead-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target, nm=f.elements.namedItem("fullname"), ph=f.elements.namedItem("phone");
+  const name=nm.value.trim(), phone=ph.value.replace(/[\s.\-()]/g,"");
+  const okN=name.length>=2, okP=VN_PHONE.test(phone);
+  nm.classList.toggle("bad",!okN); $("#e-name").classList.toggle("show",!okN);
+  ph.classList.toggle("bad",!okP); $("#e-phone").classList.toggle("show",!okP);
+  if(!okN) return nm.focus(); if(!okP) return ph.focus();
+  const btn=f.querySelector("button"); btn.disabled=true; btn.textContent="Đang gửi…";
+  const data={type:"nho-tim-giup",name,phone,need:$("#need-text").textContent.replace(/^Nhu cầu: /,""),website:f.elements.namedItem("website").value,page:location.href,time:new Date().toISOString()};
+  try{
+    if(CONFIG.leadEndpoint) await fetch(CONFIG.leadEndpoint,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});
+    else console.warn("Chưa cấu hình CONFIG.leadEndpoint – thông tin khách chưa được gửi đi:",data);
+    $("#lead-ok").style.display="block"; btn.textContent="Đã gửi ✓";
+  }catch(err){ btn.disabled=false; btn.textContent="Nhờ MT LAND tìm giúp"; toast("Gửi chưa thành công. Vui lòng bấm Gọi hoặc Zalo."); }
+});
+
+/* ====== KHỞI ĐỘNG ====== */
+setState(fromURL());
+applyContacts();
+update();
+</script>
+</body>
+</html>
