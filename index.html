@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js')</script>
 <title>MT LAND – Bất động sản Nha Trang Khánh Hòa</title>
 <meta name="description" content="MT LAND – Mua bán đất nền, nhà phố, căn hộ, biệt thự, đất vườn tại Nha Trang – Khánh Hòa. Pháp lý rõ ràng, giá thật, tư vấn tận tâm.">
 <meta name="theme-color" content="#0B3C5D">
@@ -99,12 +100,52 @@ section{padding:34px 0}
 .see-all{color:var(--navy-3);font-weight:600;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:2px}
 
 /* Categories */
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-6px}
-.cat{background:#fff;border-radius:var(--r);padding:16px 8px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--navy);transition:.2s}
-.cat:hover{transform:translateY(-2px)}
-.cat .ci{width:48px;height:48px;border-radius:14px;background:var(--mint);display:grid;place-items:center;color:var(--navy)}
-.cat .ci .ico{width:26px;height:26px}
-.cat small{font-weight:400;color:var(--muted);font-size:12px;margin-top:-6px}
+/* ===== Danh mục chính – bento, màu đậm, chữ to ===== */
+.cats-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.cats-head h2{font-size:26px;font-weight:800;color:var(--navy);line-height:1.1;letter-spacing:-.5px}
+.cats-head h2 span{color:var(--gold-2)}
+.cats{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:112px;gap:10px;grid-template-areas:
+  "a b" "a c" "d e" "f f"}
+.cat{--bg:var(--navy);--fg:#fff;position:relative;overflow:hidden;border-radius:20px;padding:14px 16px;background:var(--bg);color:var(--fg);
+  display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;
+  box-shadow:0 10px 24px -12px rgba(8,44,69,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.cat .no{position:absolute;top:12px;left:16px;font-size:12px;font-weight:800;letter-spacing:1px;opacity:.7}
+.cat b{font-size:22px;font-weight:800;line-height:1.05;letter-spacing:-.4px}
+.cat small{font-size:12.5px;font-weight:500;opacity:.85;margin-top:4px;line-height:1.3}
+.cat .big{position:absolute;right:-10px;bottom:-12px;width:92px;height:92px;opacity:.18;z-index:-1;stroke-width:1.4;
+  transform:rotate(-10deg);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.cat .go{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.cat .go .ico{width:16px;height:16px}
+.cat::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 100% 0%,rgba(255,255,255,.22),transparent 60%)}
+.cat:hover,.cat:focus-visible{transform:translateY(-5px);box-shadow:0 18px 30px -12px rgba(8,44,69,.6)}
+.cat:hover .big,.cat:focus-visible .big{transform:rotate(0) scale(1.12) translate(-6px,-6px);opacity:.28}
+.cat:hover .go,.cat:focus-visible .go{transform:translateX(3px) rotate(-45deg);background:rgba(255,255,255,.35)}
+.cat:active{transform:scale(.97)}
+.cat:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.c1{grid-area:a;--bg:linear-gradient(160deg,#145A87 0%,#0B3C5D 55%,#082C45 100%)}
+.c1 b{font-size:30px}
+.c1 .big{width:140px;height:140px;right:-18px;bottom:-14px}
+.c2{grid-area:b;--bg:#E8A33D;--fg:#082C45}
+.c2 .go{background:rgba(8,44,69,.12)}
+.c3{grid-area:c;--bg:#0F766E}
+.c4{grid-area:d;--bg:#C2410C}
+.c5{grid-area:e;--bg:#1D4ED8}
+.c6{grid-area:f;--bg:linear-gradient(110deg,#166534 0%,#15803D 60%,#22A055 100%)}
+.c6 b{font-size:26px}
+.c6 .big{width:120px;height:120px}
+/* Biểu tượng khẽ trôi */
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.cat .big{animation:floaty 6s ease-in-out infinite}
+.cat:nth-child(2n) .big{animation-delay:-3s}
+/* Hiện dần khi cuộn tới (chỉ khi có JS) */
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.js .reveal{opacity:0}
+.js .reveal.in{opacity:1;animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+@media (prefers-reduced-motion:reduce){
+  .cat,.cat .big,.cat .go,.svc,.svc *,.svc::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;animation:none!important}
+}
 
 /* Stats */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -165,12 +206,24 @@ section{padding:34px 0}
 .mission p b{color:#FFD592}
 .m-values{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
 .m-values span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.svc{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--navy);transition:transform .2s}
-.svc:hover{transform:translateY(-2px)}
-.svc .ico{width:30px;height:30px;color:var(--gold-2)}
-.svc b{font-size:13.5px;line-height:1.3}
-@media (min-width:1024px){.services{grid-template-columns:repeat(6,1fr)}.mission{padding:36px 44px}.mission p{font-size:21px;max-width:900px}}
+/* ===== 6 dịch vụ – số to, nền đậm, dải vàng quét khi chạm ===== */
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;padding:14px 14px 16px;min-height:118px;
+  background:#0B3C5D;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+  box-shadow:0 10px 22px -14px rgba(8,44,69,.7);transition:transform .35s cubic-bezier(.2,.8,.2,1),color .35s}
+.svc:nth-child(even){background:#082C45}
+.svc::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.svc .num{font-size:34px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--gold);letter-spacing:-1px;transition:-webkit-text-stroke-color .35s}
+.svc .ico{position:absolute;top:14px;right:14px;width:26px;height:26px;color:var(--gold);transition:transform .45s cubic-bezier(.2,.8,.2,1),color .35s}
+.svc b{font-size:18px;font-weight:800;line-height:1.15;letter-spacing:-.2px}
+.svc:hover,.svc:focus-visible{transform:translateY(-4px);color:#082C45}
+.svc:hover::after,.svc:focus-visible::after{transform:scaleX(1)}
+.svc:hover .num,.svc:focus-visible .num{-webkit-text-stroke-color:#082C45}
+.svc:hover .ico,.svc:focus-visible .ico{color:#082C45;transform:rotate(-12deg) scale(1.15)}
+.svc:active{transform:scale(.97)}
+.svc:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (min-width:640px){.services{grid-template-columns:repeat(3,1fr)}.svc{min-height:140px}.svc b{font-size:21px}.svc .num{font-size:44px}}
+@media (min-width:1024px){.mission{padding:36px 44px}.mission p{font-size:21px;max-width:900px}}
 .guide{display:grid;gap:10px}
 .guide details{background:var(--bg);border-radius:var(--r);padding:0 16px}
 .guide summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;color:var(--navy);display:flex;flex-direction:column;gap:2px}
@@ -312,7 +365,13 @@ body.lock{overflow:hidden}
   .search{max-width:920px;padding:16px}
   section{padding:56px 0}
   .sec-head h2{font-size:28px}
-  .cats{grid-template-columns:repeat(6,1fr);margin-top:-40px;position:relative;z-index:3}
+  .cats{grid-template-columns:1.3fr 1fr 1fr 1fr .9fr;grid-auto-rows:150px;gap:14px;grid-template-areas:"a b c d e" "a f f f e"}
+  .cat{padding:18px 20px;border-radius:24px}
+  .cat b{font-size:26px}
+  .c1 b{font-size:40px}
+  .c6 b{font-size:32px}
+  .c5 b{font-size:28px}
+  .cats-head h2{font-size:36px}
   .rail{overflow:visible;margin:0;padding:4px 0 12px;display:grid;grid-template-columns:repeat(3,1fr)}
   .rail.team,#hot-rail{grid-template-columns:repeat(4,1fr)}
   .grid-cards{grid-template-columns:repeat(3,1fr)}
@@ -432,13 +491,14 @@ body.lock{overflow:hidden}
 
 <!-- ============ DANH MỤC ============ -->
 <div class="wrap" style="padding-top:22px">
+  <div class="cats-head reveal"><h2>Bạn đang tìm <span>gì?</span></h2></div>
   <div class="cats">
-    <a href="#ket-qua" data-type="Đất nền" class="cat"><div class="ci"><svg class="ico"><use href="#i-land"/></svg></div>Đất nền<small>— tin</small></a>
-    <a href="#ket-qua" data-type="Nhà phố / Nhà riêng" class="cat"><div class="ci"><svg class="ico"><use href="#i-home"/></svg></div>Nhà phố<small>— tin</small></a>
-    <a href="#ket-qua" data-type="Căn hộ – Chung cư" class="cat"><div class="ci"><svg class="ico"><use href="#i-building"/></svg></div>Căn hộ<small>— tin</small></a>
-    <a href="#ket-qua" data-type="Biệt thự – Liền kề" class="cat"><div class="ci"><svg class="ico"><use href="#i-villa"/></svg></div>Biệt thự<small>— tin</small></a>
-    <a href="#ket-qua" data-type="Đất vườn – Nông nghiệp" class="cat"><div class="ci"><svg class="ico"><use href="#i-tree"/></svg></div>Đất vườn<small>— tin</small></a>
-    <a href="#quy-hoach" class="cat"><div class="ci"><svg class="ico"><use href="#i-map"/></svg></div>Quy hoạch<small>tra cứu</small></a>
+    <a href="#ket-qua" data-type="Đất nền" class="cat c1 reveal" style="--i:0"><span class="no">01</span><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span><svg class="ico big" aria-hidden="true"><use href="#i-land"/></svg><b>Đất nền</b><small>Khu dân cư hiện hữu, gần biển, sổ riêng</small></a>
+    <a href="#ket-qua" data-type="Nhà phố / Nhà riêng" class="cat c2 reveal" style="--i:1"><span class="no">02</span><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span><svg class="ico big" aria-hidden="true"><use href="#i-home"/></svg><b>Nhà phố</b><small>Ở ngay, ô tô vào nhà</small></a>
+    <a href="#ket-qua" data-type="Căn hộ – Chung cư" class="cat c3 reveal" style="--i:2"><span class="no">03</span><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span><svg class="ico big" aria-hidden="true"><use href="#i-building"/></svg><b>Căn hộ</b><small>View biển Trần Phú</small></a>
+    <a href="#ket-qua" data-type="Biệt thự – Liền kề" class="cat c4 reveal" style="--i:3"><span class="no">04</span><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span><svg class="ico big" aria-hidden="true"><use href="#i-villa"/></svg><b>Biệt thự</b><small>Sân vườn, hồ bơi</small></a>
+    <a href="#quy-hoach" class="cat c5 reveal" style="--i:4"><span class="no">05</span><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span><svg class="ico big" aria-hidden="true"><use href="#i-map"/></svg><b>Quy hoạch</b><small>Kiểm tra trước khi mua</small></a>
+    <a href="#ket-qua" data-type="Đất vườn – Nông nghiệp" class="cat c6 reveal" style="--i:5"><span class="no">06</span><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span><svg class="ico big" aria-hidden="true"><use href="#i-tree"/></svg><b>Đất vườn – Nhà vườn</b><small>Diên Khánh · Cam Lâm · Khánh Vĩnh – tích sản lâu dài</small></a>
   </div>
 </div>
 
@@ -542,12 +602,12 @@ body.lock{overflow:hidden}
       <a href="gioi-thieu.html#dich-vu" class="see-all">Chi tiết<svg class="ico sm"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="services">
-      <a href="danh-sach.html" class="svc"><svg class="ico"><use href="#i-home"/></svg><b>Mua bán BĐS</b></a>
-      <a href="ky-gui.html?muc-dich=cho-thue" class="svc"><svg class="ico"><use href="#i-key"/></svg><b>Cho thuê BĐS</b></a>
-      <a href="gioi-thieu.html#lien-he" class="svc"><svg class="ico"><use href="#i-sprout"/></svg><b>Đầu tư BĐS</b></a>
-      <a href="gioi-thieu.html#lien-he" class="svc"><svg class="ico"><use href="#i-form"/></svg><b>Tư vấn pháp lý</b></a>
-      <a href="gioi-thieu.html#lien-he" class="svc"><svg class="ico"><use href="#i-users"/></svg><b>Quản lý tài sản</b></a>
-      <a href="gioi-thieu.html#lien-he" class="svc"><svg class="ico"><use href="#i-hand"/></svg><b>Kết nối đối tác</b></a>
+      <a href="danh-sach.html" class="svc reveal" style="--i:0"><span class="num">01</span><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><b>Mua bán BĐS</b></a>
+      <a href="ky-gui.html?muc-dich=cho-thue" class="svc reveal" style="--i:1"><span class="num">02</span><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><b>Cho thuê BĐS</b></a>
+      <a href="gioi-thieu.html#lien-he" class="svc reveal" style="--i:2"><span class="num">03</span><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg><b>Đầu tư BĐS</b></a>
+      <a href="gioi-thieu.html#lien-he" class="svc reveal" style="--i:3"><span class="num">04</span><svg class="ico" aria-hidden="true"><use href="#i-form"/></svg><b>Tư vấn pháp lý</b></a>
+      <a href="gioi-thieu.html#lien-he" class="svc reveal" style="--i:4"><span class="num">05</span><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><b>Quản lý tài sản</b></a>
+      <a href="gioi-thieu.html#lien-he" class="svc reveal" style="--i:5"><span class="num">06</span><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg><b>Kết nối đối tác</b></a>
     </div>
   </div>
 </section>
@@ -826,6 +886,16 @@ document.addEventListener("click",e=>{
 });
 
 /* ---- Menu trượt: khóa cuộn nền, đóng bằng phím Esc ---- */
+/* ---- Hiện dần các ô khi cuộn tới ---- */
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(e=>io.observe(e));
+  /* Dự phòng: ô nào đã ở trên màn hình mà chưa hiện thì bật luôn */
+  setTimeout(()=>els.forEach(e=>{if(!e.classList.contains('in')&&e.getBoundingClientRect().top<innerHeight){e.classList.add('in');io.unobserve(e)}}),2000);
+})();
+
 function toggleDrawer(open){
   const d=document.getElementById("drawer");
   d.classList.toggle("open",open); d.setAttribute("aria-hidden",String(!open));
