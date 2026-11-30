@@ -63,6 +63,7 @@ button,input,select{font:inherit}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;cursor:zoom-in}
+.ph.has-img::after{display:none}.ph.has-img>span{display:none}.ph .cover-img,.slide-img,.thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.slide-img{background:#0b1f2e}.lightbox .slide-img{object-fit:contain;background:#000}.lb.sold{background:#4B5563;color:#fff}.g-tabs .g-video{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;color:var(--navy);display:flex;align-items:center;gap:6px}
 .g-labels{position:absolute;left:12px;top:12px;display:flex;gap:6px;z-index:3}
 .lb{font-size:12px;font-weight:700;padding:5px 9px;border-radius:7px;display:inline-flex;align-items:center;gap:4px}
 .lb.hot{background:#DC2626;color:#fff}.lb.new{background:var(--gold);color:var(--navy-2)}.lb.legal{background:#fff;color:var(--call)}
@@ -301,6 +302,7 @@ footer{background:var(--navy-2);color:#9fb8ca;text-align:center;font-size:13px;p
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="tin-dang.js"></script>
 <script>
 /* ====== CẤU HÌNH LIÊN HỆ – giống trang chủ ====== */
 const CONFIG = { phone:"0983440042", phoneText:"0983 440 042", zalo:"0983440042",
@@ -308,29 +310,8 @@ const CONFIG = { phone:"0983440042", phoneText:"0983 440 042", zalo:"0983440042"
 
 /* ====== DỮ LIỆU MẪU (khi dựng web thật sẽ lấy từ trang quản trị) ======
    Các trường để trống ("") sẽ hiển thị "Đang cập nhật". */
-const LISTINGS = [
-  {code:"MT001",t:"Đất nền 2 mặt tiền gần biển – Phước Long, Nha Trang",type:"Đất nền",area:"TP. Nha Trang",ward:"Phước Long",v:3.2,p:"— tỷ",a:"100 m²",ppm:"— tr/m²",lb:["hot","Sổ hồng"],img:12,
-   huong:"Đông Nam",mt:"5 m",dai:"20 m",duong:"Nhựa 13 m",loaidat:"Đất ở đô thị (ODT)",phaply:"Sổ hồng riêng, đã hoàn công",tang:"",pn:"",wc:"",quyhoach:"Đất ở, không vướng quy hoạch (đã kiểm tra)",
-   desc:["Lô góc 2 mặt tiền hiếm hoi tại khu dân cư Phước Long, cách biển khoảng 1,5 km.","Khu dân cư hiện hữu, an ninh tốt, hạ tầng hoàn thiện.","Phù hợp xây nhà ở, nhà cho thuê hoặc văn phòng."]},
-  {code:"MT002",t:"Căn hộ view biển trực diện – Trần Phú, Nha Trang",type:"Căn hộ – Chung cư",area:"TP. Nha Trang",ward:"Lộc Thọ",v:2.8,p:"— tỷ",a:"68 m²",ppm:"2PN · 2WC",lb:["hot","Sổ hồng"],img:15,
-   huong:"Đông (hướng biển)",mt:"",dai:"",duong:"Trần Phú",loaidat:"Căn hộ chung cư",phaply:"Sổ hồng lâu dài",tang:"Tầng cao",pn:"2",wc:"2",quyhoach:"Dự án đã bàn giao",desc:["Căn hộ view biển trực diện, nội thất cơ bản.","Tiện ích hồ bơi, gym, bãi xe."]},
-  {code:"MT003",t:"Nhà phố 3 tầng đường ô tô – Vĩnh Hải, Nha Trang",type:"Nhà phố / Nhà riêng",area:"TP. Nha Trang",ward:"Vĩnh Hải",v:6.5,p:"— tỷ",a:"80 m²",ppm:"4PN · 3WC",lb:["hot","Sổ riêng"],img:10,
-   huong:"Tây Bắc",mt:"5 m",dai:"16 m",duong:"Nhựa 8 m",loaidat:"ODT",phaply:"Sổ riêng, hoàn công đầy đủ",tang:"3",pn:"4",wc:"3",quyhoach:"",desc:["Nhà 3 tầng mới xây, ô tô vào tận nhà."]},
-  {code:"MT004",t:"Biệt thự sân vườn khu đô thị – Vĩnh Ngọc",type:"Biệt thự – Liền kề",area:"TP. Nha Trang",ward:"Vĩnh Ngọc",v:14,p:"— tỷ",a:"250 m²",ppm:"5PN · Hồ bơi",lb:["hot","Sổ hồng"],img:20,
-   huong:"Đông",mt:"10 m",dai:"25 m",duong:"Nội khu 12 m",loaidat:"ODT",phaply:"Sổ hồng",tang:"2",pn:"5",wc:"5",quyhoach:"",desc:["Biệt thự sân vườn, hồ bơi riêng."]},
-  {code:"MT011",t:"Đất nền khu dân cư hiện hữu – Vĩnh Thạnh, Nha Trang",type:"Đất nền",area:"TP. Nha Trang",ward:"Vĩnh Thạnh",v:1.9,p:"— tỷ",a:"90 m²",ppm:"— tr/m²",lb:["new","Sổ hồng"],img:8,
-   huong:"Nam",mt:"6 m",dai:"15 m",duong:"Bê tông 6 m",loaidat:"ODT",phaply:"Sổ hồng riêng",tang:"",pn:"",wc:"",quyhoach:"",desc:["Đất khu dân cư hiện hữu, đường ô tô."]},
-  {code:"MT012",t:"Đất ven biển Bãi Dài – Cam Lâm, gần sân bay",type:"Đất nền",area:"Huyện Cam Lâm",ward:"Cam Hải Đông",v:4.5,p:"— tỷ",a:"150 m²",ppm:"— tr/m²",lb:["new","Sổ riêng"],img:9,
-   huong:"Đông",mt:"7,5 m",dai:"20 m",duong:"Nhựa 12 m",loaidat:"ONT",phaply:"Sổ riêng",tang:"",pn:"",wc:"",quyhoach:"",desc:["Gần biển Bãi Dài, cách sân bay Cam Ranh khoảng 15 phút."]},
-  {code:"MT013",t:"Nhà kiệt ô tô gần chợ – Phước Hải, Nha Trang",type:"Nhà phố / Nhà riêng",area:"TP. Nha Trang",ward:"Phước Hải",v:3.6,p:"— tỷ",a:"62 m²",ppm:"3PN · 2WC",lb:["new","Sổ hồng"],img:11,
-   huong:"Tây Nam",mt:"4,5 m",dai:"14 m",duong:"Hẻm 5 m",loaidat:"ODT",phaply:"Sổ hồng",tang:"2",pn:"3",wc:"2",quyhoach:"",desc:["Nhà kiệt ô tô, gần chợ Phước Hải."]},
-  {code:"MT021",t:"Đất vườn có thổ cư, view sông – Diên Khánh",type:"Đất vườn – Nông nghiệp",area:"Thị xã Diên Khánh",ward:"Diên Lâm",v:1.5,p:"— tỷ",a:"1.200 m²",ppm:"Thổ cư 100 m²",lb:["new","CLN + ONT"],img:9,
-   huong:"Đông Nam",mt:"20 m",dai:"60 m",duong:"Bê tông 4 m",loaidat:"CLN 1.100 m² + ONT 100 m²",phaply:"Sổ riêng",tang:"",pn:"",wc:"",dien:"Có điện 3 pha",nuoc:"Giếng khoan",quyhoach:"Đất trồng cây lâu năm (đã kiểm tra)",desc:["Đất vườn view sông, có sẵn thổ cư 100 m².","Phù hợp làm nhà vườn nghỉ dưỡng cuối tuần."]},
-  {code:"MT022",t:"Đất trang trại cây ăn trái – Khánh Vĩnh",type:"Đất vườn – Nông nghiệp",area:"Huyện Khánh Vĩnh",ward:"Khánh Đông",v:2.2,p:"— tỷ",a:"5.000 m²",ppm:"Đất CLN",lb:["hot","Sổ riêng"],img:14,
-   huong:"Nam",mt:"40 m",dai:"125 m",duong:"Xe tải vào được",loaidat:"CLN",phaply:"Sổ riêng",tang:"",pn:"",wc:"",dien:"Có điện",nuoc:"Suối, giếng",quyhoach:"",desc:["Đang trồng cây ăn trái cho thu hoạch."]},
-  {code:"MT023",t:"Đất vườn làm nhà vườn nghỉ dưỡng – Cam Lâm",type:"Đất vườn – Nông nghiệp",area:"Huyện Cam Lâm",ward:"Suối Tân",v:2.9,p:"— tỷ",a:"2.000 m²",ppm:"Thổ cư 200 m²",lb:["new","Quy hoạch đã kiểm tra"],img:10,
-   huong:"Đông",mt:"25 m",dai:"80 m",duong:"Bê tông 5 m",loaidat:"CLN + ONT 200 m²",phaply:"Sổ riêng",tang:"",pn:"",wc:"",dien:"Có điện",nuoc:"Nước máy",quyhoach:"Đã kiểm tra quy hoạch",desc:["Cách trung tâm Nha Trang khoảng 20 phút."]},
-];
+/* Tin đọc từ Google Sheet qua tin-dang.js */
+let LISTINGS = [];
 const AGENT = {n:"Thạch BĐS Nha Trang", r:"Chuyên viên tư vấn MT LAND", y:"Hotline / Zalo: 0983 440 042", img:"images/opt/thach-v2.webp"};
 
 /* ====== TIỆN ÍCH ====== */
@@ -347,38 +328,47 @@ function applyContacts(root=document){
 }
 
 /* ====== LẤY TIN THEO MÃ: chi-tiet.html?ma=MT001 ====== */
-const code = (new URLSearchParams(location.search).get("ma") || "MT001").toUpperCase();
-const x = LISTINGS.find(l => l.code === code);
-
-if (!x) {
-  $("#app").innerHTML = `<div class="notfound"><h1>Không tìm thấy tin ${code}</h1>
-    <p style="color:#6B7280;margin-bottom:18px">Tin có thể đã bán hoặc đã ẩn. Gọi MT LAND để được giới thiệu sản phẩm tương tự.</p>
-    <a href="index.html" class="btn btn-gold">Về trang chủ</a></div>`;
-} else render(x);
+const code = (new URLSearchParams(location.search).get("ma") || "").toUpperCase().replace(/[^A-Z0-9-]/g,"");
+let x = null;
+$("#app").innerHTML = '<div class="notfound"><p style="color:#6B7280">Đang tải thông tin…</p></div>';
 applyContacts();
+TIN.load().then(list => {
+  LISTINGS = list || [];
+  x = LISTINGS.find(l => l.code === code) || null;
+  if (!x) {
+    $("#app").innerHTML = `<div class="notfound"><h1>${list ? "Không tìm thấy tin " + code : "Chưa tải được thông tin"}</h1>
+      <p style="color:#6B7280;margin-bottom:18px">${list ? "Tin có thể đã bán hoặc đã ẩn." : "Vui lòng thử lại sau ít phút."} Gọi MT LAND 0983 440 042 để được giới thiệu sản phẩm phù hợp.</p>
+      <a href="danh-sach.html" class="btn btn-gold">Xem sản phẩm khác</a></div>`;
+  } else render(x);
+  applyContacts();
+});
 
 function render(x){
   document.title = `${x.t} – MT LAND`;
   const isLand = /Đất/.test(x.type);
   const isGarden = /vườn/i.test(x.type);
-  const tl = x.lb[0]==="hot" ? '<span class="lb hot">HOT</span>' : '<span class="lb new">MỚI</span>';
-  const slides = Array.from({length:Math.min(x.img,8)},(_,i)=>`<div class="slide ph" data-i="${i}"><span>${ico("image","")}Ảnh thực tế ${i+1} – thêm sau</span></div>`).join("");
+  const tl = {hot:'<span class="lb hot">HOT</span>',new:'<span class="lb new">MỚI</span>',sold:'<span class="lb sold">ĐÃ BÁN</span>'}[x.lb[0]];
+  const nImg = Math.max(1, x.img);
+  const slides = Array.from({length:nImg},(_,i)=> x.img
+    ? `<div class="slide ph has-img" data-i="${i}">${TIN.img(x.code,i+1,1200,x.t+' – ảnh '+(i+1),'slide-img')}<span>${ico("image","")}Ảnh ${i+1}</span></div>`
+    : `<div class="slide ph" data-i="0"><span>${ico("image","")}Ảnh đang cập nhật – gọi 0983 440 042 để nhận ảnh & video</span></div>`).join("");
 
   const specs = [
     ["Loại hình",x.type],["Mã tin",x.code],["Diện tích",x.a],
     ["Kích thước", x.mt&&x.dai ? `${x.mt} × ${x.dai}` : ""],
     ["Mặt tiền",x.mt],["Hướng",x.huong],["Đường vào",x.duong],["Loại đất",x.loaidat],["Pháp lý",x.phaply],
-    ...(isLand ? [] : [["Số tầng",x.tang],["Phòng ngủ",x.pn],["Phòng vệ sinh",x.wc]]),
-    ...(isGarden ? [["Điện",x.dien],["Nước",x.nuoc]] : []),
+    ...(isLand ? [] : [["Số tầng",x.tang],["Phòng ngủ",x.pn||""],["Phòng vệ sinh",x.wc||""]]),
+    ...(isGarden ? [["Điện / Nước",x.dienNuoc]] : []),
     ["Khu vực",`${x.ward}, ${x.area}`]
-  ].map(([k,v])=>`<div><span>${k}</span><b>${val(v)}</b></div>`).join("");
+  ].map(([k,v])=>`<div><span>${k}</span><b>${val(TIN.esc(v))}</b></div>`).join("");
 
-  const similar = LISTINGS.filter(l=>l.code!==x.code)
-    .sort((a,b)=>(b.type===x.type)-(a.type===x.type)||(b.area===x.area)-(a.area===x.area)||Math.abs(a.v-x.v)-Math.abs(b.v-x.v))
+  const dv = l => (l.v==null||x.v==null) ? 1e9 : Math.abs(l.v-x.v);
+  const similar = LISTINGS.filter(l=>l.code!==x.code && !l.sold)
+    .sort((a,b)=>(b.type===x.type)-(a.type===x.type)||(b.area===x.area)-(a.area===x.area)||dv(a)-dv(b))
     .slice(0,4);
 
   $("#app").innerHTML = `
-  <nav class="crumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a>${ico("arrow")}<a href="danh-sach.html?loai=${encodeURIComponent(x.type)}">${x.type}</a>${ico("arrow")}<span>${x.ward}</span></nav>
+  <nav class="crumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a>${ico("arrow")}<a href="danh-sach.html?loai=${encodeURIComponent(x.type)}">${x.type}</a>${ico("arrow")}<span>${TIN.esc(x.ward)}</span></nav>
 
   <div class="detail">
     <!-- ===== THÔNG TIN CHÍNH ===== -->
@@ -388,26 +378,26 @@ function render(x){
         <div class="slides" id="slides">${slides}</div>
         <button class="g-nav g-prev" aria-label="Ảnh trước" onclick="go(-1)">${ico("back","")}</button>
         <button class="g-nav g-next" aria-label="Ảnh sau" onclick="go(1)">${ico("arrow","")}</button>
-        <div class="g-count">${ico("camera")}<span id="g-idx">1</span>/${x.img}</div>
+        <div class="g-count">${ico("camera")}<span id="g-idx">1</span>/${nImg}</div>
       </div>
-      <div class="thumbs" id="thumbs">${Array.from({length:Math.min(x.img,6)},(_,i)=>`<div class="ph ${i?'':'act'}" data-i="${i}"><span>Ảnh ${i+1}</span></div>`).join("")}</div>
+      <div class="thumbs" id="thumbs">${x.img>1?Array.from({length:Math.min(x.img,6)},(_,i)=>`<div class="ph has-img ${i?'':'act'}" data-i="${i}">${TIN.img(x.code,i+1,240,'Ảnh '+(i+1),'thumb-img')}<span>Ảnh ${i+1}</span></div>`).join(""):""}</div>
       <div class="g-tabs">
         <button onclick="openLB(0)">${ico("camera")}${x.img} ảnh</button>
-        <button onclick="toast('Video thực tế sẽ được thêm sau (YouTube/TikTok).')">${ico("video")}Video</button>
+        ${x.video?`<a href="${TIN.esc(x.video)}" target="_blank" rel="noopener" class="g-video">${ico("video")}Xem video</a>`:''}
         <button onclick="document.getElementById('vi-tri').scrollIntoView({behavior:'smooth'})">${ico("map")}Bản đồ</button>
       </div>
 
       <div class="box" style="margin-top:14px">
-        <h1>${x.t}</h1>
-        <div class="price-row"><span class="price">${x.p}</span><span class="area">${x.a}</span><span class="ppm">${x.ppm}</span></div>
-        <div class="loc">${ico("pin")}<span>${x.ward}, ${x.area} · <a href="#vi-tri">Xem bản đồ</a></span></div>
+        <h1>${TIN.esc(x.t)}</h1>
+        <div class="price-row"><span class="price">${x.p}</span><span class="area">${x.a}</span><span class="ppm">${TIN.esc(x.ppm)}</span></div>
+        <div class="loc">${ico("pin")}<span>${TIN.esc([x.ward,x.area].filter(Boolean).join(", "))} · <a href="#vi-tri">Xem bản đồ</a></span></div>
         <div class="chips">
           <div class="chip">${ico("area","")}<div><small>Diện tích</small><b>${x.a}</b></div></div>
           <div class="chip">${ico("road","")}<div><small>Mặt tiền</small><b>${x.mt||"—"}</b></div></div>
-          <div class="chip">${ico("compass","")}<div><small>Hướng</small><b>${x.huong||"—"}</b></div></div>
-          <div class="chip">${ico("shield","")}<div><small>Pháp lý</small><b>${x.lb[1]}</b></div></div>
+          <div class="chip">${ico("compass","")}<div><small>Hướng</small><b>${TIN.esc(x.huong)||"—"}</b></div></div>
+          <div class="chip">${ico("shield","")}<div><small>Pháp lý</small><b>${TIN.esc(x.lb[1])}</b></div></div>
         </div>
-        <div class="sub-meta"><span>Mã tin: <b>${x.code}</b></span><span>Cập nhật: hôm nay</span></div>
+        <div class="sub-meta"><span>Mã tin: <b>${x.code}</b></span><span>${x.dateText?'Cập nhật: '+x.dateText:''}</span></div>
       </div>
     </div>
 
@@ -456,8 +446,7 @@ function render(x){
       <div class="box"><h2>${ico("list","")}Thông tin chi tiết</h2><div class="specs">${specs}</div></div>
 
       <div class="box"><h2>${ico("doc","")}Mô tả</h2>
-        <div class="desc" id="desc"><ul>${x.desc.map(d=>`<li>${d}</li>`).join("")}</ul>
-        <p>Nội dung mô tả chi tiết sẽ được bổ sung: hiện trạng, lý do bán, ưu điểm khu vực, tiềm năng tăng giá…</p></div>
+        <div class="desc" id="desc">${x.desc.length?`<ul>${x.desc.map(d=>`<li>${TIN.esc(d)}</li>`).join("")}</ul>`:'<p>Liên hệ MT LAND 0983 440 042 để nhận thông tin chi tiết, ảnh và video thực tế.</p>'}</div>
         <button class="more" onclick="this.previousElementSibling.classList.toggle('open');this.textContent=this.textContent==='Xem thêm ▾'?'Thu gọn ▴':'Xem thêm ▾'">Xem thêm ▾</button>
       </div>
 
@@ -476,8 +465,8 @@ function render(x){
 
       <div class="box"><h2>${ico("shield","")}Pháp lý & quy hoạch</h2>
         <ul class="check">
-          <li><span class="ok">${ico("check","")}</span><div><b>Pháp lý:</b> ${x.phaply||"Đang cập nhật"}</div></li>
-          <li><span class="${x.quyhoach?'ok':'warn'}">${ico(x.quyhoach?"check":"alert","")}</span><div><b>Quy hoạch:</b> ${x.quyhoach||"MT LAND sẽ gửi kết quả tra cứu khi bạn yêu cầu"}</div></li>
+          <li><span class="ok">${ico("check","")}</span><div><b>Pháp lý:</b> ${TIN.esc(x.phaply)||"Đang cập nhật"}</div></li>
+          <li><span class="${x.quyhoach?'ok':'warn'}">${ico(x.quyhoach?"check":"alert","")}</span><div><b>Quy hoạch:</b> ${TIN.esc(x.quyhoach)||"MT LAND sẽ gửi kết quả tra cứu khi bạn yêu cầu"}</div></li>
           <li><span class="ok">${ico("check","")}</span><div><b>Hỗ trợ:</b> công chứng, sang tên, kết nối ngân hàng</div></li>
         </ul>
         <p class="note">Khách hàng được xem bản gốc giấy tờ trước khi đặt cọc.</p>
@@ -485,7 +474,7 @@ function render(x){
 
       <div class="box"><h2>${ico("bank","")}Ước tính khoản vay</h2>
         <div class="loan">
-          <label>Giá bất động sản (tỷ đồng)<input type="number" id="l-price" min="0.1" step="0.1" value="${x.v}"></label>
+          <label>Giá bất động sản (tỷ đồng)<input type="number" id="l-price" min="0.1" step="0.1" value="${x.v||2}"></label>
           <label><div class="row">Tỷ lệ vay<output id="o-pct">50%</output></div><input type="range" id="l-pct" min="10" max="70" step="5" value="50"></label>
           <label><div class="row">Thời hạn<output id="o-year">15 năm</output></div><input type="range" id="l-year" min="1" max="25" value="15"></label>
           <label><div class="row">Lãi suất<output id="o-rate">9%/năm</output></div><input type="range" id="l-rate" min="5" max="15" step="0.5" value="9"></label>
@@ -512,10 +501,10 @@ function render(x){
     <h2>Bất động sản tương tự</h2>
     <div class="rail">${similar.map(s=>`
       <a class="card" href="chi-tiet.html?ma=${s.code}">
-        <div class="ph"><span>${ico("image","")}Ảnh thực tế</span></div>
-        <div class="card-body"><h3>${s.t}</h3>
+        <div class="ph${s.img?' has-img':''}">${TIN.cover(s,600)}<span>${ico("image","")}Ảnh đang cập nhật</span></div>
+        <div class="card-body"><h3>${TIN.esc(s.t)}</h3>
           <div><span class="price">${s.p}</span> · <b>${s.a}</b></div>
-          <div class="meta">${ico("pin")}${s.ward}, ${s.area}</div></div>
+          <div class="meta">${ico("pin")}${TIN.esc(s.loc)}</div></div>
       </a>`).join("")}</div>
   </section>`;
 

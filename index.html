@@ -165,6 +165,11 @@ section{padding:34px 0}
 .lb.hot{background:#DC2626;color:#fff}
 .lb.legal{background:#fff;color:var(--call)}
 .lb.new{background:var(--gold);color:var(--navy-2)}
+.ph.has-img::after{display:none}
+.ph .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.ph.has-img>span{display:none}
+.lb.sold{background:#4B5563;color:#fff}
+.card.is-sold .cover-img{filter:grayscale(.7)}
 .card .count{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;display:flex;align-items:center;gap:4px}
 .card .fav{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--navy);border:0;cursor:pointer}
 .card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -737,6 +742,7 @@ body.lock{overflow:hidden}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="tin-dang.js"></script>
 <script>
 /* ====== CẤU HÌNH LIÊN HỆ – CHỈ CẦN SỬA Ở ĐÂY, toàn trang tự cập nhật ====== */
 const CONFIG = {
@@ -746,74 +752,47 @@ const CONFIG = {
   leadEndpoint: ""              // dán link Web App Google Apps Script (…/exec) vào đây – xem HUONG-DAN-NOI-SHEET.md. Để trống = chưa gửi đi
 };
 
-/* ====== DỮ LIỆU MẪU – thay bằng sản phẩm thật sau ======
-   type & area phải trùng chữ trong ô tìm kiếm; v = giá (tỷ) dùng để lọc */
-const hot = [
-  {t:"Đất nền 2 mặt tiền gần biển – Phước Long, Nha Trang",type:"Đất nền",area:"TP. Nha Trang",v:3.2,p:"— tỷ",a:"100 m²",ppm:"— tr/m²",loc:"Phước Long, Nha Trang",dir:"Đông Nam · Ngang 5m",code:"MT001",lb:["hot","Sổ hồng"],img:12},
-  {t:"Căn hộ view biển trực diện – Trần Phú, Nha Trang",type:"Căn hộ – Chung cư",area:"TP. Nha Trang",v:2.8,p:"— tỷ",a:"68 m²",ppm:"2PN · 2WC",loc:"Lộc Thọ, Nha Trang",dir:"Hướng biển · Tầng cao",code:"MT002",lb:["hot","Sổ hồng"],img:15},
-  {t:"Nhà phố 3 tầng đường ô tô – Vĩnh Hải, Nha Trang",type:"Nhà phố / Nhà riêng",area:"TP. Nha Trang",v:6.5,p:"— tỷ",a:"80 m²",ppm:"4PN · 3WC",loc:"Vĩnh Hải, Nha Trang",dir:"Tây Bắc · Đường 8m",code:"MT003",lb:["hot","Sổ riêng"],img:10},
-  {t:"Biệt thự sân vườn khu đô thị – Vĩnh Ngọc",type:"Biệt thự – Liền kề",area:"TP. Nha Trang",v:14,p:"— tỷ",a:"250 m²",ppm:"5PN · Hồ bơi",loc:"Vĩnh Ngọc, Nha Trang",dir:"Đông · 2 mặt tiền",code:"MT004",lb:["hot","Sổ hồng"],img:20},
-];
-const fresh = [
-  {t:"Đất nền khu dân cư hiện hữu – Vĩnh Thạnh, Nha Trang",type:"Đất nền",area:"TP. Nha Trang",v:1.9,p:"— tỷ",a:"90 m²",ppm:"— tr/m²",loc:"Vĩnh Thạnh, Nha Trang",dir:"Nam · Ngang 6m",code:"MT011",lb:["new","Sổ hồng"],img:8},
-  {t:"Đất ven biển Bãi Dài – Cam Lâm, gần sân bay",type:"Đất nền",area:"Huyện Cam Lâm",v:4.5,p:"— tỷ",a:"150 m²",ppm:"— tr/m²",loc:"Cam Hải Đông, Cam Lâm",dir:"Đông · Đường 12m",code:"MT012",lb:["new","Sổ riêng"],img:9},
-  {t:"Nhà kiệt ô tô gần chợ – Phước Hải, Nha Trang",type:"Nhà phố / Nhà riêng",area:"TP. Nha Trang",v:3.6,p:"— tỷ",a:"62 m²",ppm:"3PN · 2WC",loc:"Phước Hải, Nha Trang",dir:"Tây Nam · Hẻm 5m",code:"MT013",lb:["new","Sổ hồng"],img:11},
-];
-const garden = [
-  {t:"Đất vườn có thổ cư, view sông – Diên Khánh",type:"Đất vườn – Nông nghiệp",area:"Thị xã Diên Khánh",v:1.5,p:"— tỷ",a:"1.200 m²",ppm:"Thổ cư 100 m²",loc:"Diên Lâm, Diên Khánh",dir:"Đường bê tông 4m · Có điện",code:"MT021",lb:["new","CLN + ONT"],img:9},
-  {t:"Đất trang trại cây ăn trái – Khánh Vĩnh",type:"Đất vườn – Nông nghiệp",area:"Huyện Khánh Vĩnh",v:2.2,p:"— tỷ",a:"5.000 m²",ppm:"Đất CLN",loc:"Khánh Đông, Khánh Vĩnh",dir:"Đường xe tải · Có nước",code:"MT022",lb:["hot","Sổ riêng"],img:14},
-  {t:"Đất vườn làm nhà vườn nghỉ dưỡng – Cam Lâm",type:"Đất vườn – Nông nghiệp",area:"Huyện Cam Lâm",v:2.9,p:"— tỷ",a:"2.000 m²",ppm:"Thổ cư 200 m²",loc:"Suối Tân, Cam Lâm",dir:"Cách Nha Trang 20 phút",code:"MT023",lb:["new","Quy hoạch đã kiểm tra"],img:10},
-];
-const team = [
-  {n:"Họ tên môi giới",r:"Trưởng phòng kinh doanh",z:"Trung tâm Nha Trang",y:"— năm",d:"— giao dịch"},
-  {n:"Họ tên môi giới",r:"Chuyên viên tư vấn",z:"Phước Long – Vĩnh Ngọc",y:"— năm",d:"— giao dịch"},
-  {n:"Họ tên môi giới",r:"Chuyên viên tư vấn",z:"Cam Lâm – Cam Ranh",y:"— năm",d:"— giao dịch"},
-  {n:"Họ tên môi giới",r:"Chuyên viên đất vườn",z:"Diên Khánh – Khánh Vĩnh",y:"— năm",d:"— giao dịch"},
-];
-const reviews = [
-  {q:"Được hỗ trợ kiểm tra pháp lý và quy hoạch kỹ trước khi đặt cọc, rất yên tâm.",w:"Khách hàng A",s:"Mua đất nền · Nha Trang"},
-  {q:"Ở xa không vào xem được, các bạn quay video và gửi thông tin rõ ràng qua Zalo.",w:"Khách hàng B",s:"Nhà đầu tư · TP.HCM"},
-  {q:"Ký gửi bán nhà, chỉ hơn 1 tháng đã có khách, giá đúng mong muốn.",w:"Khách hàng C",s:"Ký gửi · Vĩnh Hải"},
-];
-
+/* ====== TIN BẤT ĐỘNG SẢN – đọc từ Google Sheet "Tin đăng MT LAND" (xem tin-dang.js) ====== */
+let ALL = [];
 const ico = id => `<svg class="ico sm"><use href="#i-${id}"/></svg>`;
+const LABEL = {hot:'<span class="lb hot">HOT</span>', new:'<span class="lb new">MỚI</span>', sold:'<span class="lb sold">ĐÃ BÁN</span>'};
 function card(x){
-  const [type,legal] = x.lb;
-  const tl = type==="hot" ? `<span class="lb hot">HOT</span>` : `<span class="lb new">MỚI</span>`;
-  return `<article class="card">
-    <div class="ph">${`<div class="labels">${tl}<span class="lb legal">${ico("shield")}${legal}</span></div>`}
+  const [type,legal] = x.lb, cover = TIN.cover(x, 800);
+  return `<article class="card${x.sold?' is-sold':''}">
+    <div class="ph${cover?' has-img':''}">${cover}<div class="labels">${LABEL[type]}<span class="lb legal">${ico("shield")}${TIN.esc(legal)}</span></div>
       <button class="fav" aria-label="Lưu tin">${ico("heart")}</button>
       <a href="chi-tiet.html?ma=${x.code}" aria-label="Xem chi tiết ${x.code}" style="position:absolute;inset:0;z-index:1"></a>
-      <span>${'<svg class="ico"><use href="#i-image"/></svg>'}Ảnh thực tế – thêm sau</span>
-      <div class="count">${ico("camera")}${x.img}</div></div>
+      <span>${'<svg class="ico"><use href="#i-image"/></svg>'}Ảnh đang cập nhật</span>
+      ${x.img?`<div class="count">${ico("camera")}${x.img}</div>`:''}</div>
     <div class="card-body">
-      <h3><a href="chi-tiet.html?ma=${x.code}">${x.t}</a></h3>
-      <div class="price-row"><span class="price">${x.p}</span><span class="area">${x.a}</span><span class="ppm">${x.ppm}</span></div>
-      <div class="meta"><div>${ico("pin")}${x.loc}</div><div>${ico("compass")}${x.dir}</div></div>
-      <div class="updated"><span>Mã: ${x.code}</span><span>Cập nhật: hôm nay</span></div>
+      <h3><a href="chi-tiet.html?ma=${x.code}">${TIN.esc(x.t)}</a></h3>
+      <div class="price-row"><span class="price">${x.p}</span><span class="area">${x.a}</span><span class="ppm">${TIN.esc(x.ppm)}</span></div>
+      <div class="meta"><div>${ico("pin")}${TIN.esc(x.loc)}</div>${x.dir?`<div>${ico("compass")}${TIN.esc(x.dir)}</div>`:''}</div>
+      <div class="updated"><span>Mã: ${x.code}</span><span>${x.dateText?'Cập nhật: '+x.dateText:''}</span></div>
       <div class="card-cta">
         <a href="tel:0983440042" class="btn btn-call">${ico("phone")}Gọi</a>
         <a href="https://zalo.me/0983440042" class="btn btn-zalo">${ico("chat")}Zalo</a>
       </div>
     </div></article>`;
 }
-function agent(x){
-  return `<article class="agent">
-    <div class="ph"><span><svg class="ico"><use href="#i-user"/></svg>Ảnh chân dung</span></div>
-    <div class="info">
-      <h3>${x.n}</h3><div class="role">${x.r}</div>
-      <div class="zone">${ico("pin")}${x.z}</div>
-      <div class="exp"><span><b>${x.y}</b> kinh nghiệm</span><span><b>${x.d}</b></span></div>
-      <div class="card-cta"><a href="tel:0983440042" class="btn btn-call">${ico("phone")}Gọi</a><a href="https://zalo.me/0983440042" class="btn btn-zalo">${ico("chat")}Zalo</a></div>
-    </div></article>`;
+const EMPTY = msg => `<div class="empty" style="grid-column:1/-1;flex:0 0 100%"><b>${msg}</b><p>Gọi hoặc nhắn Zalo 0983 440 042 để nhận danh sách mới nhất.</p><a href="tel:0983440042" class="btn btn-call">${ico("phone")}Gọi ngay</a></div>`;
+const LOADING = '<div class="empty" style="grid-column:1/-1;flex:0 0 100%"><p>Đang tải sản phẩm…</p></div>';
+["hot-rail","new-grid","garden-rail"].forEach(id=>document.getElementById(id).innerHTML=LOADING);
+
+function renderListings(list){
+  const R = id => document.getElementById(id);
+  if(!list){ ["hot-rail","new-grid","garden-rail"].forEach(id=>R(id).innerHTML=EMPTY("Chưa tải được danh sách sản phẩm")); return; }
+  ALL = list;
+  const live = list.filter(x=>!x.sold), isGarden = x=>/vườn|nông nghiệp/i.test(x.type);
+  let hot = live.filter(x=>x.hot).slice(0,8);
+  const fresh = live.filter(x=>!x.hot && !isGarden(x)).slice(0,6);
+  const garden = live.filter(isGarden).slice(0,8);
+  if(!hot.length) hot = live.slice(0,4);
+  R("hot-rail").innerHTML = hot.length ? hot.map(card).join("") : EMPTY("Sản phẩm đang được cập nhật");
+  R("new-grid").innerHTML = fresh.length ? fresh.map(card).join("") : EMPTY("Sản phẩm mới đang được cập nhật");
+  R("garden-rail").innerHTML = garden.length ? garden.map(card).join("") : EMPTY("Đất vườn đang được cập nhật");
+  ["hot-rail","new-grid","garden-rail"].forEach(id=>applyContacts(R(id)));
 }
-function review(x){
-  return `<div class="review"><div class="stars">★★★★★</div><p>“${x.q}”</p>
-    <div class="who"><div class="ph"><span></span></div><div><b>${x.w}</b><small>${x.s}</small></div></div></div>`;
-}
-document.getElementById("hot-rail").innerHTML = hot.map(card).join("");
-document.getElementById("new-grid").innerHTML = fresh.map(card).join("");
-document.getElementById("garden-rail").innerHTML = garden.map(card).join("");
 
 /* ---- Áp cấu hình liên hệ cho mọi nút Gọi / Zalo ---- */
 function applyContacts(root=document){
@@ -851,11 +830,10 @@ document.addEventListener("click",e=>{
 });
 
 /* ---- Tìm kiếm / lọc ---- */
-const ALL=[...hot,...fresh,...garden];
 const norm=s=>(s||"").toLowerCase();
 function runSearch({type="",area="",price="",q=""}={}){
   const [lo,hi]=price?price.split("-").map(Number):[0,1e9];
-  const res=ALL.filter(x=>(!type||x.type===type)&&(!area||x.area===area)&&x.v>=lo&&x.v<hi&&
+  const res=ALL.filter(x=>!x.sold&&(!type||x.type===type)&&(!area||x.area===area)&&(!price||(x.v!=null&&x.v>=lo&&x.v<hi))&&
     (!q||norm(x.t+" "+x.loc+" "+x.lb.join(" ")).includes(norm(q))));
   const parts=[type,area,price&&document.querySelector(`#s-price option[value="${price}"]`)?.textContent,q&&`"${q}"`].filter(Boolean);
   document.getElementById("kq-title").textContent=`Tìm thấy ${res.length} bất động sản`;
@@ -886,6 +864,9 @@ document.addEventListener("click",e=>{
 });
 
 /* ---- Menu trượt: khóa cuộn nền, đóng bằng phím Esc ---- */
+/* ---- Tải tin từ Google Sheet ---- */
+TIN.load().then(renderListings);
+
 /* ---- Hiện dần các ô khi cuộn tới ---- */
 (function(){
   const els=document.querySelectorAll('.reveal');
