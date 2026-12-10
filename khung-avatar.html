@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khung avatar MT LAND 2027</title>
+<meta name="description" content="Tạo avatar có khung MT LAND 2027 – Mang lại giá trị thật. Chọn ảnh, căn chỉnh và tải về ngay trên điện thoại.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#082C45">
+<meta property="og:title" content="Khung avatar MT LAND 2027">
+<meta property="og:description" content="Đổi avatar cùng MT LAND – Mang lại giá trị thật">
+<meta property="og:image" content="https://mtlandnhatrang.github.io/images/opt/og-image.jpg">
+<link rel="icon" href="images/opt/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B3C5D;--navy-2:#082C45;--gold:#E8A33D;--gold-l:#F7D48A;--ink:#1F2937;--muted:#6B7280;--line:#E5E7EB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#fff;min-height:100vh;
+  background:radial-gradient(120% 70% at 50% 0%,#145A87 0%,#0B3C5D 45%,#061f31 100%);}
+a{color:inherit}
+button,input{font:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header img{height:42px;background:#fff;border-radius:10px;padding:3px}
+header b{display:block;font-size:17px;letter-spacing:.3px}
+header small{color:var(--gold-l);font-size:12.5px}
+h1{font-size:24px;line-height:1.25;margin:4px 0 4px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:#cfe0ec;font-size:14.5px;margin-bottom:16px}
+.stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:24px;overflow:hidden;touch-action:none;cursor:grab;
+  background:repeating-conic-gradient(#0f3a57 0 25%,#0c3350 0 50%) 0 0/28px 28px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.stage:active{cursor:grabbing}
+.stage canvas{width:100%;height:100%;display:block}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;
+  font-weight:700;font-size:15px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.hint.hide{display:none}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px;margin-top:14px;display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+.row label{font-size:13.5px;font-weight:700;min-width:74px;color:#cfe0ec}
+input[type=range]{flex:1;accent-color:var(--gold);height:30px}
+input[type=text]{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:0 12px;outline:0}
+input[type=text]::placeholder{color:#9fb8ca}
+input[type=text]:focus{border-color:var(--gold)}
+.themes{display:flex;gap:8px;flex:1}
+.themes button{flex:1;min-height:44px;border-radius:12px;border:2px solid transparent;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer}
+.themes button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,163,61,.25)}
+.t-navy{background:linear-gradient(135deg,#145A87,#082C45)}
+.t-green{background:linear-gradient(135deg,#22A055,#0E4F2A)}
+.t-red{background:linear-gradient(135deg,#B91C1C,#5C0B0B)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;border:0;font-weight:800;font-size:16px;cursor:pointer;width:100%}
+.btn-gold{background:linear-gradient(180deg,#F7D48A,#E8A33D 55%,#C98A2B);color:#082C45;box-shadow:0 10px 22px -10px rgba(232,163,61,.8)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btns{display:grid;gap:10px;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:12.5px;color:#9fb8ca;margin-top:12px;text-align:center}
+.result{display:none;margin-top:14px;text-align:center}
+.result.show{display:block}
+.result img{width:70%;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.result p{font-size:13.5px;color:#FFD592;margin-top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="images/opt/logo.webp" alt="Logo MT LAND">
+    <div><b>MT LAND</b><small>Mang lại giá trị thật</small></div>
+  </header>
+  <h1>Đổi avatar cùng <em>MT LAND 2027</em></h1>
+  <p class="lead">Chọn ảnh chân dung → kéo, phóng to cho vừa khung → tải về và đặt làm ảnh đại diện Zalo, Facebook.</p>
+
+  <div class="stage" id="stage" aria-label="Khung xem trước – kéo để di chuyển ảnh">
+    <canvas id="cv" width="1080" height="1080"></canvas>
+    <div class="hint" id="hint">📷 Chạm vào đây để chọn ảnh</div>
+  </div>
+
+  <div class="panel">
+    <div class="row"><label for="zoom">Phóng to</label><input type="range" id="zoom" min="0.5" max="3" step="0.01" value="1" disabled></div>
+    <div class="row"><label for="rot">Xoay</label><input type="range" id="rot" min="-30" max="30" step="1" value="0" disabled></div>
+    <div class="row"><label for="name">Tên</label><input type="text" id="name" maxlength="28" placeholder="Tên của bạn (không bắt buộc)" autocomplete="name"></div>
+    <div class="row"><label>Màu khung</label>
+      <div class="themes" role="group" aria-label="Màu khung">
+        <button class="t-navy" data-t="navy" aria-pressed="true">Navy</button>
+        <button class="t-green" data-t="green" aria-pressed="false">Xanh lá</button>
+        <button class="t-red" data-t="red" aria-pressed="false">Đỏ Tết</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="btns">
+    <label class="btn btn-ghost" for="file">📷 Chọn ảnh</label>
+    <input type="file" id="file" accept="image/*" class="sr">
+    <button class="btn btn-gold" id="dl" disabled>⬇ Tải avatar về máy</button>
+    <div class="two">
+      <button class="btn btn-ghost" id="reset" disabled>Căn lại ảnh</button>
+      <button class="btn btn-ghost" id="dl-frame">Tải khung trống</button>
+    </div>
+  </div>
+
+  <div class="result" id="result">
+    <img id="out" alt="Avatar MT LAND 2027 của bạn">
+    <p>Trên điện thoại: nhấn giữ vào ảnh → "Lưu ảnh" nếu máy chưa tự tải về.</p>
+  </div>
+
+  <p class="note">🔒 Ảnh được xử lý ngay trên điện thoại của bạn, không tải lên máy chủ nào.</p>
+</div>
+
+<script>
+const S = 1080, C = S / 2;
+const R_IN = 404, R_OUT = 534;          // vòng ảnh / mép ngoài khung
+const THEMES = {
+  navy:  { a: "#145A87", b: "#0B3C5D", c: "#061f31" },
+  green: { a: "#22A055", b: "#126B36", c: "#08371b" },
+  red:   { a: "#C62828", b: "#8E1414", c: "#4a0808" }
+};
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const logo = new Image(); logo.src = "images/opt/logo.webp";
+let photo = null, theme = "navy";
+let st = { x: 0, y: 0, s: 1, r: 0, base: 1 };
+
+/* ---------- Vẽ ---------- */
+function goldGrad(x0, y0, x1, y1) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  g.addColorStop(0, "#FBE3A6"); g.addColorStop(.35, "#E8A33D"); g.addColorStop(.6, "#FFE7AE"); g.addColorStop(1, "#B8791F");
+  return g;
+}
+function arcText(text, radius, centerAngle, size, color, bottom, spacing = 1) {
+  ctx.save();
+  ctx.font = `800 ${size}px "Be Vietnam Pro"`;
+  ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const chars = [...text];
+  const widths = chars.map(ch => ctx.measureText(ch).width * spacing);
+  const total = widths.reduce((a, b) => a + b, 0);
+  let ang = centerAngle + (bottom ? 1 : -1) * (total / radius) / 2;
+  chars.forEach((ch, i) => {
+    const w = widths[i] / radius;
+    ang += (bottom ? -1 : 1) * w / 2;
+    ctx.save();
+    ctx.translate(C + radius * Math.cos(ang), C + radius * Math.sin(ang));
+    ctx.rotate(ang + (bottom ? -Math.PI / 2 : Math.PI / 2));
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+    ang += (bottom ? -1 : 1) * w / 2;
+  });
+  ctx.restore();
+}
+function star(x, y, r, color) {
+  ctx.save(); ctx.translate(x, y); ctx.fillStyle = color; ctx.beginPath();
+  for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .28 : r, a = i * Math.PI / 4 - Math.PI / 2; ctx.lineTo(rr * Math.cos(a), rr * Math.sin(a)); }
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function drawFrame(withPhotoArea) {
+  const T = THEMES[theme];
+  // 1. Vành khung
+  ctx.save();
+  ctx.beginPath(); ctx.arc(C, C, R_OUT, 0, Math.PI * 2); ctx.arc(C, C, R_IN, 0, Math.PI * 2, true);
+  const rg = ctx.createRadialGradient(C, C - 200, 120, C, C, R_OUT);
+  rg.addColorStop(0, T.a); rg.addColorStop(.7, T.b); rg.addColorStop(1, T.c);
+  ctx.fillStyle = rg; ctx.fill("evenodd");
+  // hoa văn sóng biển mờ
+  ctx.clip("evenodd");
+  ctx.globalAlpha = .08; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+  for (let k = 0; k < 14; k++) { ctx.beginPath(); ctx.arc(C, C, R_IN + 10 + k * 9, Math.PI * .15, Math.PI * .85); ctx.stroke(); }
+  ctx.restore();
+  // 2. Viền vàng
+  ctx.lineWidth = 10; ctx.strokeStyle = goldGrad(0, 0, S, S);
+  ctx.beginPath(); ctx.arc(C, C, R_OUT - 5, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(C, C, R_IN + 2, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = 2; ctx.globalAlpha = .7;
+  ctx.beginPath(); ctx.arc(C, C, R_OUT - 20, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(C, C, R_IN + 18, 0, Math.PI * 2); ctx.stroke();
+  ctx.globalAlpha = 1;
+  // 3. Chữ cong phía trên
+  arcText("MT LAND  ✦  MANG LẠI GIÁ TRỊ THẬT", 468, -Math.PI / 2, 44, "#FBE3A6", false, 1.08);
+  // 4. Sao trang trí hai bên
+  [[-0.06, 22], [0.06, 16], [-0.13, 12]].forEach(([d, r]) => {
+    [Math.PI + d - .35, -d + .35].forEach(a => star(C + 468 * Math.cos(a), C + 468 * Math.sin(a), r, "#F7D48A"));
+  });
+  // 5. Ruy băng vàng phía dưới
+  const yB = 892, h = 112, x0 = 150, x1 = 930;
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
+  // đuôi ruy băng
+  ctx.fillStyle = "#9C6516";
+  [[x0 + 10, -1], [x1 - 10, 1]].forEach(([x, dir]) => {
+    ctx.beginPath(); ctx.moveTo(x, yB - h / 2 + 22); ctx.lineTo(x + dir * 70, yB - h / 2 + 22);
+    ctx.lineTo(x + dir * 44, yB + 10); ctx.lineTo(x + dir * 70, yB + h / 2 + 22); ctx.lineTo(x, yB + h / 2 + 22); ctx.closePath(); ctx.fill();
+  });
+  ctx.fillStyle = goldGrad(x0, yB - h / 2, x1, yB + h / 2);
+  roundRect(x0, yB - h / 2, x1 - x0, h, 22); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 2;
+  roundRect(x0 + 8, yB - h / 2 + 8, x1 - x0 - 16, h - 16, 16); ctx.stroke();
+  // 6. Huy hiệu logo
+  const bx = 232, by = yB - 6, br = 92;
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.4)"; ctx.shadowBlur = 18;
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  ctx.lineWidth = 8; ctx.strokeStyle = goldGrad(bx - br, by - br, bx + br, by + br);
+  ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.stroke();
+  if (logo.complete && logo.naturalWidth) {
+    const lw = br * 1.5, lh = lw * logo.naturalHeight / logo.naturalWidth;
+    ctx.drawImage(logo, bx - lw / 2, by - lh / 2 + 2, lw, lh);
+  }
+  // 7. Chữ trên ruy băng
+  const name = document.getElementById("name").value.trim();
+  const tx = (bx + br + x1) / 2 - 6;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#082C45";
+  if (name) {
+    ctx.font = `900 ${fit(name.toUpperCase(), 900, 46, 560)}px "Be Vietnam Pro"`;
+    ctx.fillText(name.toUpperCase(), tx, yB - 16);
+    ctx.font = `700 25px "Be Vietnam Pro"`; ctx.fillText("MT LAND · ĐỒNG HÀNH CÙNG BẠN 2027", tx, yB + 26);
+  } else {
+    ctx.font = `900 54px "Be Vietnam Pro"`; ctx.fillText("MT LAND 2027", tx, yB - 12);
+    ctx.font = `700 25px "Be Vietnam Pro"`; ctx.fillText("KIẾN TẠO GIÁ TRỊ · ĐỒNG HÀNH CÙNG BẠN", tx, yB + 30);
+  }
+}
+function fit(text, weight, max, width) {
+  let s = max; ctx.font = `${weight} ${s}px "Be Vietnam Pro"`;
+  while (s > 24 && ctx.measureText(text).width > width) { s -= 2; ctx.font = `${weight} ${s}px "Be Vietnam Pro"`; }
+  return s;
+}
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function drawPhoto() {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(C, C, R_IN + 4, 0, Math.PI * 2); ctx.clip();
+  if (photo) {
+    ctx.translate(C + st.x, C + st.y); ctx.rotate(st.r * Math.PI / 180);
+    const k = st.base * st.s, w = photo.naturalWidth * k, h = photo.naturalHeight * k;
+    ctx.drawImage(photo, -w / 2, -h / 2, w, h);
+  } else {
+    const g = ctx.createLinearGradient(0, C - R_IN, 0, C + R_IN);
+    g.addColorStop(0, "#dbe8f0"); g.addColorStop(1, "#a9c3d6"); ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    ctx.fillStyle = "rgba(11,60,93,.25)";
+    ctx.beginPath(); ctx.arc(C, C - 70, 120, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(C, C + 260, 250, 190, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+function render(transparentCenter) {
+  ctx.clearRect(0, 0, S, S);
+  if (!transparentCenter) {
+    // tô 4 góc ngoài vòng tròn theo màu khung (tránh nền đen trên một số app)
+    const T = THEMES[theme], g = ctx.createRadialGradient(C, C, R_OUT - 40, C, C, S * .75);
+    g.addColorStop(0, T.b); g.addColorStop(1, T.c); ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    drawPhoto();
+  }
+  drawFrame();
+}
+
+/* ---------- Ảnh người dùng ---------- */
+const $ = id => document.getElementById(id);
+function fitPhoto() {
+  st = { x: 0, y: 0, s: 1, r: 0, base: (R_IN * 2) / Math.min(photo.naturalWidth, photo.naturalHeight) };
+  $("zoom").value = 1; $("rot").value = 0;
+}
+$("file").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    photo = img; fitPhoto();
+    ["zoom", "rot", "dl", "reset"].forEach(id => $(id).disabled = false);
+    $("hint").classList.add("hide"); $("result").classList.remove("show"); render();
+  };
+  img.onerror = () => alert("Không mở được ảnh này. Hãy chọn ảnh JPG hoặc PNG khác.");
+  img.src = url;
+});
+$("zoom").addEventListener("input", e => { st.s = +e.target.value; render(); });
+$("rot").addEventListener("input", e => { st.r = +e.target.value; render(); });
+$("name").addEventListener("input", () => render());
+$("reset").addEventListener("click", () => { if (photo) { fitPhoto(); render(); } });
+document.querySelectorAll(".themes button").forEach(b => b.addEventListener("click", () => {
+  theme = b.dataset.t;
+  document.querySelectorAll(".themes button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+
+/* Kéo bằng chuột / ngón tay, chụm 2 ngón để phóng to */
+const stage = $("stage"), pts = new Map(); let pinch0 = null;
+stage.addEventListener("click", () => { if (!photo) $("file").click(); });
+stage.addEventListener("pointerdown", e => { if (!photo) return; stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+stage.addEventListener("pointermove", e => {
+  if (!photo || !pts.has(e.pointerId)) return;
+  const k = S / stage.clientWidth, prev = pts.get(e.pointerId);
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinch0) { st.s = Math.min(3, Math.max(.5, st.s * d / pinch0)); $("zoom").value = st.s; }
+    pinch0 = d;
+  } else { st.x += (e.clientX - prev.x) * k; st.y += (e.clientY - prev.y) * k; }
+  render();
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(t => stage.addEventListener(t, e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; }));
+stage.addEventListener("wheel", e => { if (!photo) return; e.preventDefault(); st.s = Math.min(3, Math.max(.5, st.s * (e.deltaY < 0 ? 1.05 : .95))); $("zoom").value = st.s; render(); }, { passive: false });
+
+/* ---------- Tải về ---------- */
+function save(transparent, filename) {
+  render(transparent);
+  cv.toBlob(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    $("out").src = url; $("result").classList.add("show");
+    render();
+  }, "image/png");
+}
+$("dl").addEventListener("click", () => save(false, "avatar-mtland-2027.png"));
+$("dl-frame").addEventListener("click", () => save(true, "khung-avatar-mtland-2027.png"));
+
+/* Vẽ lần đầu khi font & logo sẵn sàng */
+Promise.all([
+  document.fonts ? document.fonts.load('800 44px "Be Vietnam Pro"').then(() => document.fonts.load('900 54px "Be Vietnam Pro"')) : null,
+  new Promise(r => { if (logo.complete) r(); else { logo.onload = r; logo.onerror = r; } })
+]).then(() => render()).catch(() => render());
+render();
+</script>
+</body>
+</html>
